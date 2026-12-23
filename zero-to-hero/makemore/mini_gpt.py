@@ -16,7 +16,11 @@ n_head = 12 # GPT-2 small: 12 (head_size = 768 // 12 = 64)
 n_layer = 12 # GPT-2 small: 12
 dropout = 0.1 # GPT-2: 0.1
 pos_encoding = 'learned' # 'learned' (GPT-2: trained table), 'sinusoidal' (original Transformer: fixed sin/cos) or 'rope' (LLaMA: rotate q and k)
+objective = 'gpt' # 'gpt' (causal: predict the next token) or 'bert' (masked: recover hidden tokens from both sides)
+mask_prob = 0.15 # 'bert' only: fraction of positions picked as prediction targets (BERT: 0.15)
 # ------------
+if objective not in ('gpt', 'bert'):
+    raise ValueError(f"objective must be 'gpt' or 'bert', got {objective!r}")
 
 torch.manual_seed(1337)
 
@@ -33,11 +37,30 @@ itos = { i:ch for i,ch in enumerate(chars) }
 encode = lambda s: [stoi[c] for c in s] # encoder: take a string, output a list of integers
 decode = lambda l: ''.join([itos[i] for i in l]) # decoder: take a list of integers, output a string
 
+# BERT needs one extra token, [MASK], that never occurs in the text. It takes the id after the last character.
+n_chars = len(chars)
+mask_token = n_chars
+if objective == 'bert':
+    vocab_size = n_chars + 1
+    itos[mask_token] = '_' # how decode displays [MASK]
+
 # Train and test splits
 data = torch.tensor(encode(text), dtype=torch.long)
 n = int(0.9*len(data)) # first 90% will be train, rest val
 train_data = data[:n]
 val_data = data[n:]
+
+def mask_tokens(tokens):
+    """ BERT's corruption. Pick mask_prob of the positions as targets, and of those replace
+        80% with [MASK], 10% with a random character, and leave 10% unchanged.
+    Returns x (the corrupted input) and y (the original token at picked positions, -100 elsewhere;
+    F.cross_entropy skips -100 by default, so only picked positions count in the loss). """
+    picked = torch.rand(tokens.shape) < mask_prob
+    y = tokens.masked_fill(~picked, -100)
+    r = torch.rand(tokens.shape) # one draw per position decides which of the three cases applies
+    x = tokens.masked_fill(picked & (r < 0.8), mask_token)
+    x = torch.where(picked & (r >= 0.8) & (r < 0.9), torch.randint(n_chars, tokens.shape), x)
+    return x, y
 
 # data loading
 def get_batch(split):
@@ -45,7 +68,10 @@ def get_batch(split):
     data = train_data if split == 'train' else val_data
     ix = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i:i+block_size] for i in ix])
-    y = torch.stack([data[i+1:i+block_size+1] for i in ix])
+    if objective == 'bert':
+        x, y = mask_tokens(x) # targets are the hidden tokens themselves, not shifted
+    else:
+        y = torch.stack([data[i+1:i+block_size+1] for i in ix]) # x shifted left by one
     x, y = x.to(device), y.to(device)
     return x, y
 
@@ -108,7 +134,8 @@ class Head(nn.Module):
         self.key = nn.Linear(n_embd, head_size, bias=False)
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
-        self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)))
+        if objective == 'gpt': # BERT attends in both directions, so it has no causal mask
+            self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)))
         # the shared RotaryEmbedding (or None). Assigning the same module object in every head
         # registers it in each, but PyTorch stores a reference, so its buffers exist once.
         self.rope = rope
@@ -127,7 +154,10 @@ class Head(nn.Module):
             k = self.rope(k)   # row n of k rotated by angles n·θ_i
         # compute attention scores ("affinities")
         wei = q @ k.transpose(-2,-1) * k.shape[-1]**-0.5 # (B, T, hs) @ (B, hs, T) -> (B, T, T), q @ k.t ← entry [m, n] = q'_m · k'_n, which depends only on m − n
-        wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf')) # (B, T, T)
+        if objective == 'gpt':
+            # GPT's input contains the answers one step to the right, so block attention to them.
+            # BERT's answers were already removed from the input by mask_tokens.
+            wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf')) # (B, T, T)
         wei = F.softmax(wei, dim=-1) # (B, T, T)
         wei = self.dropout(wei)
         # perform the weighted aggregation of the values
@@ -261,7 +291,22 @@ class GPTLanguageModel(nn.Module):
 
         return logits, loss
 
+    @torch.no_grad()
+    def fill_mask(self, idx):
+        """ 'bert' only: replace every [MASK] in idx (B, T), T <= block_size, with the most likely
+        character. All blanks are filled in one pass, each independently of the others. """
+        if objective != 'bert':
+            raise RuntimeError("fill_mask needs objective = 'bert'")
+        was_training = self.training
+        self.eval() # turn dropout off for the predictions
+        logits, _ = self(idx) # (B, T, vocab_size)
+        self.train(was_training)
+        best = logits[:, :, :n_chars].argmax(dim=-1) # (B, T), never predicting [MASK] itself
+        return torch.where(idx == mask_token, best, idx)
+
     def generate(self, idx, max_new_tokens):
+        if objective != 'gpt':
+            raise RuntimeError("generate needs objective = 'gpt': BERT never learns p(next token | past)")
         # idx is (B, T) array of indices in the current context
         for _ in range(max_new_tokens):
             # crop idx to the last block_size tokens
@@ -302,7 +347,17 @@ for iter in range(max_iters):
     loss.backward()
     optimizer.step()
 
-# generate from the model
-context = torch.zeros((1, 1), dtype=torch.long, device=device)
-print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
-#open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
+if objective == 'gpt':
+    # generate from the model
+    context = torch.zeros((1, 1), dtype=torch.long, device=device)
+    print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
+    #open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
+else:
+    # hide some characters of the validation text and let the model fill them in
+    original = val_data[:min(block_size, 500)].unsqueeze(0).to(device) # (1, T)
+    hidden = torch.rand(original.shape, device=device) < mask_prob
+    masked = original.masked_fill(hidden, mask_token)
+    filled = m.fill_mask(masked)
+    print('--- masked ---', decode(masked[0].tolist()), sep='\n')
+    print('--- filled ---', decode(filled[0].tolist()), sep='\n')
+    print(f"recovered {(filled == original)[hidden].float().mean().item():.1%} of {hidden.sum().item()} hidden characters")
