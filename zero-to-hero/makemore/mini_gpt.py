@@ -1,19 +1,21 @@
+import math
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
 # hyperparameters
 batch_size = 64 # how many independent sequences will we process in parallel?
-block_size = 256 # what is the maximum context length for predictions?
+block_size = 1024 # what is the maximum context length for predictions? (GPT-2: 1024)
 max_iters = 5000
 eval_interval = 500
 learning_rate = 3e-4
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 eval_iters = 200
-n_embd = 384
-n_head = 6
-n_layer = 6
-dropout = 0.2
+n_embd = 768 # GPT-2 small: 768
+n_head = 12 # GPT-2 small: 12 (head_size = 768 // 12 = 64)
+n_layer = 12 # GPT-2 small: 12
+dropout = 0.1 # GPT-2: 0.1
+pos_encoding = 'learned' # 'learned' (GPT-2: trained table), 'sinusoidal' (original Transformer: fixed sin/cos) or 'rope' (LLaMA: rotate q and k)
 # ------------
 
 torch.manual_seed(1337)
@@ -61,15 +63,55 @@ def estimate_loss():
     model.train()
     return out
 
+def rope_cache(max_len, d, base=10000.0):
+    """ cos/sin tables for Rotary Position Embedding (Su et al., 2021, "RoFormer").
+    Dimension pair (2i, 2i+1) at position m is rotated by the angle m·θ_i, θ_i = base^(-2i/d):
+    the same frequencies as the sinusoidal encoding, used as rotation angles instead of added values.
+    Returns cos, sin, each (max_len, d/2). """
+    assert d % 2 == 0, "RoPE needs an even head_size"
+    theta = base ** (-torch.arange(0, d, 2, dtype=torch.float32) / d) # (d/2,)
+    pos = torch.arange(max_len, dtype=torch.float32)                 # (max_len,)
+    angles = torch.outer(pos, theta)                                 # (max_len, d/2): m·θ_i
+    return angles.cos(), angles.sin()
+
+def apply_rope(x, cos, sin):
+    """ Rotate each pair (x_2i, x_2i+1) of x (..., T, d) by its angle, a 2D rotation:
+        x'_2i   = x_2i·cos − x_2i+1·sin
+        x'_2i+1 = x_2i·sin + x_2i+1·cos
+    For a rotated query at position m and key at position n, q'·k' depends only on (m − n):
+    rotating both by their own angle leaves just the difference. """
+    x1, x2 = x[..., 0::2], x[..., 1::2] # (..., T, d/2) each
+    out = torch.stack((x1 * cos - x2 * sin, x1 * sin + x2 * cos), dim=-1) # (..., T, d/2, 2)
+    return out.flatten(-2) # interleave the pairs back: (..., T, d)
+
+class RotaryEmbedding(nn.Module):
+    """ Holds the RoPE cos/sin tables and applies the rotation. The tables depend only on
+    (position, head_size), never on the layer or head, so the model builds ONE instance and
+    every Head gets that same object: one copy of the tables instead of n_layer * n_head copies. """
+
+    def __init__(self, head_size, max_len):
+        super().__init__()
+        cos, sin = rope_cache(max_len, head_size)
+        # fixed tables, not parameters; persistent=False keeps them out of the state_dict
+        self.register_buffer('cos', cos, persistent=False)
+        self.register_buffer('sin', sin, persistent=False)
+
+    def forward(self, x):
+        T = x.shape[-2]
+        return apply_rope(x, self.cos[:T], self.sin[:T]) # tables sliced to (T, hs/2)
+
 class Head(nn.Module):
     """ one head of self-attention """
 
-    def __init__(self, head_size):
+    def __init__(self, head_size, rope=None):
         super().__init__()
         self.key = nn.Linear(n_embd, head_size, bias=False)
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
         self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)))
+        # the shared RotaryEmbedding (or None). Assigning the same module object in every head
+        # registers it in each, but PyTorch stores a reference, so its buffers exist once.
+        self.rope = rope
 
         self.dropout = nn.Dropout(dropout)
 
@@ -79,8 +121,12 @@ class Head(nn.Module):
         B,T,C = x.shape
         k = self.key(x)   # (B,T,hs)
         q = self.query(x) # (B,T,hs)
+        if self.rope is not None:
+            # position enters here, in every layer, and only through q and k (values are not rotated)
+            q = self.rope(q)   # row m of q rotated by angles m·θ_i
+            k = self.rope(k)   # row n of k rotated by angles n·θ_i
         # compute attention scores ("affinities")
-        wei = q @ k.transpose(-2,-1) * k.shape[-1]**-0.5 # (B, T, hs) @ (B, hs, T) -> (B, T, T)
+        wei = q @ k.transpose(-2,-1) * k.shape[-1]**-0.5 # (B, T, hs) @ (B, hs, T) -> (B, T, T), q @ k.t ← entry [m, n] = q'_m · k'_n, which depends only on m − n
         wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf')) # (B, T, T)
         wei = F.softmax(wei, dim=-1) # (B, T, T)
         wei = self.dropout(wei)
@@ -92,9 +138,9 @@ class Head(nn.Module):
 class MultiHeadAttention(nn.Module):
     """ multiple heads of self-attention in parallel """
 
-    def __init__(self, num_heads, head_size):
+    def __init__(self, num_heads, head_size, rope=None):
         super().__init__()
-        self.heads = nn.ModuleList([Head(head_size) for _ in range(num_heads)])
+        self.heads = nn.ModuleList([Head(head_size, rope) for _ in range(num_heads)])
         self.proj = nn.Linear(head_size * num_heads, n_embd)
         self.dropout = nn.Dropout(dropout)
 
@@ -121,19 +167,34 @@ class FeedForward(nn.Module):
 class Block(nn.Module):
     """ Transformer block: communication followed by computation """
 
-    def __init__(self, n_embd, n_head):
+    def __init__(self, n_embd, n_head, rope=None):
         # n_embd: embedding dimension, n_head: the number of heads we'd like
+        # rope: the model's shared RotaryEmbedding, or None when pos_encoding isn't 'rope'
         super().__init__()
         head_size = n_embd // n_head
-        self.sa = MultiHeadAttention(n_head, head_size)
+        self.sa = MultiHeadAttention(n_head, head_size, rope)
         self.ffwd = FeedForward(n_embd)
         self.ln1 = nn.LayerNorm(n_embd)
         self.ln2 = nn.LayerNorm(n_embd)
 
     def forward(self, x):
-        x = x + self.sa(self.ln1(x))
-        x = x + self.ffwd(self.ln2(x))
+        x = x + self.sa(self.ln1(x))  # (B,T,768) + (B,T,768): the shapes must match
+        x = x + self.ffwd(self.ln2(x)) # (B,T,768) + (B,T,768): the shapes must match
         return x
+
+def sinusoidal_position_encoding(max_len, d):
+    """ Fixed sin/cos position encoding from "Attention Is All You Need" (Vaswani et al., 2017).
+        PE[pos, 2i]   = sin(pos / 10000^(2i/d))
+        PE[pos, 2i+1] = cos(pos / 10000^(2i/d))
+    Each pair of dimensions is a sine wave of a different wavelength (2π up to 10000·2π),
+    so every position gets a unique pattern. Nothing is trained. Returns (max_len, d). """
+    assert d % 2 == 0, "sinusoidal encoding needs an even n_embd"
+    pos = torch.arange(max_len, dtype=torch.float32).unsqueeze(1)                          # (max_len, 1)
+    div = torch.exp(torch.arange(0, d, 2, dtype=torch.float32) * (-math.log(10000.0) / d))  # (d/2,) = 1 / 10000^(2i/d)
+    pe = torch.zeros(max_len, d)
+    pe[:, 0::2] = torch.sin(pos * div)  # even dimensions
+    pe[:, 1::2] = torch.cos(pos * div)  # odd dimensions
+    return pe
 
 class GPTLanguageModel(nn.Module):
 
@@ -141,8 +202,22 @@ class GPTLanguageModel(nn.Module):
         super().__init__()
         # each token directly reads off the logits for the next token from a lookup table
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
-        self.position_embedding_table = nn.Embedding(block_size, n_embd)
-        self.blocks = nn.Sequential(*[Block(n_embd, n_head=n_head) for _ in range(n_layer)])
+        if pos_encoding == 'learned':
+            # one trained vector per position: block_size * n_embd parameters
+            self.position_embedding_table = nn.Embedding(block_size, n_embd)
+        elif pos_encoding == 'sinusoidal':
+            # fixed formula: a buffer (saved and moved with .to(device)) but NOT a parameter, so 0 extra params
+            self.register_buffer('pos_enc', sinusoidal_position_encoding(block_size, n_embd))
+        elif pos_encoding == 'rope':
+            pass # nothing at the input: each attention Head rotates its q and k instead
+        else:
+            raise ValueError(f"pos_encoding must be 'learned', 'sinusoidal' or 'rope', got {pos_encoding!r}")
+        # built once here and passed down to every Head, so all heads share one set of tables
+        rope = RotaryEmbedding(n_embd // n_head, block_size) if pos_encoding == 'rope' else None
+        #  nn.Sequential calls its modules one after another, passing each output to the next module. Line 247 is equivalent to writing the loop yourself:
+        #  for block in self.blocks:      # 12 blocks
+        #       x = block(x)               # block l's output becomes block l+1's input
+        self.blocks = nn.Sequential(*[Block(n_embd, n_head=n_head, rope=rope) for _ in range(n_layer)]) # * here means "expand the list into positional arguments"
         self.ln_f = nn.LayerNorm(n_embd) # final layer norm
         self.lm_head = nn.Linear(n_embd, vocab_size)
 
@@ -162,8 +237,16 @@ class GPTLanguageModel(nn.Module):
 
         # idx and targets are both (B,T) tensor of integers
         tok_emb = self.token_embedding_table(idx) # (B,T,C)
-        pos_emb = self.position_embedding_table(torch.arange(T, device=device)) # (T,C)
-        x = tok_emb + pos_emb # (B,T,C)
+        if pos_encoding == 'learned':
+            x = tok_emb + self.position_embedding_table(torch.arange(T, device=idx.device)) # (B,T,C)
+        elif pos_encoding == 'sinusoidal':
+            # sin/cos values are in [-1, 1] while token embeddings start at std 0.02, so the position
+            # signal would drown out the token signal. As in the original paper, scale the token
+            # embeddings by sqrt(n_embd) (0.02 * sqrt(768) ~ 0.55) to put them on a similar scale.
+            tok_emb = tok_emb * math.sqrt(n_embd)
+            x = tok_emb + self.pos_enc[:T] # (B,T,C)
+        else: # 'rope': no position added here, and no scaling needed since nothing competes with tok_emb
+            x = tok_emb # (B,T,C)
         x = self.blocks(x) # (B,T,C)
         x = self.ln_f(x) # (B,T,C)
         logits = self.lm_head(x) # (B,T,vocab_size)
