@@ -57,6 +57,51 @@ y = torch.stack([data[i+1:i+block_size+1] for i in ix])  # x shifted left by one
   continues the distribution it was trained on. It can't answer questions or follow instructions, since
   nothing taught it to.
 
+## BERT vs GPT: two ways to pre-train
+
+Next-token prediction is the GPT objective, and the one mini_gpt uses. It isn't the only option. All
+self-supervised pre-training hides part of the text and trains the model to recover it; GPT and BERT differ
+in *which* part they hide.
+
+- **GPT, causal language modelling:** hide everything to the right, and predict the next token.
+- **BERT, masked language modelling (MLM):** hide tokens at random, and predict them from both sides. In
+  `the cat [MASK] on the mat`, the model recovers `sat` using `the cat` *and* `on the mat`.
+
+BERT picks a set M of about 15% of the positions as targets. Of those, 80% are replaced by `[MASK]`, 10% by a
+random token, and 10% are left unchanged. The loss covers only the picked positions:
+
+  L = −(1/|M|) Σ_{i∈M} log p_θ(xᵢ | corrupted x)
+
+The original BERT also trained on *next sentence prediction* (did sentence B really follow sentence A?).
+RoBERTa later dropped it with no loss in quality.
+
+| | GPT / mini_gpt | BERT |
+|---|---|---|
+| Attention | causal (`tril` mask in `Head.forward`) | bidirectional, no causal mask |
+| Input | original text | corrupted text |
+| Targets | input shifted by one | original tokens at the picked positions |
+| Predictions per sequence | T | about 0.15·T |
+| Learns | p(xₜ₊₁ \| x₁, …, xₜ) | p(xᵢ \| context on both sides) |
+| Best suited to | generation | classification, search, embeddings |
+
+- **The objective decides the attention mask.** GPT's input still contains the answers, one position to the
+  right, so attention has to be blocked from seeing them. BERT removes the answers from the input itself, so
+  attention can safely look both ways. The price is fewer predictions per forward pass.
+- **Why GPT generates and BERT doesn't.** By the chain rule, p(x) = Πₜ p(xₜ | x₁, …, xₜ₋₁), so a model of the
+  next token is a model of whole texts, and `generate` can sample from it one token at a time. BERT's
+  conditionals don't factorise the text in this way, so it has no natural sampling order.
+
+**Making mini_gpt BERT-style** would leave the Transformer blocks almost unchanged:
+
+1. Remove the `masked_fill` line in `Head.forward`.
+2. Add a `[MASK]` token, taking `vocab_size` from 65 to 66.
+3. In `get_batch`, corrupt `x`, and set `y` to the original token at picked positions and −100 everywhere else
+   (`F.cross_entropy` ignores −100 by default).
+4. Replace `generate` with a function that fills in blanks.
+
+Step 1 only works together with step 3. With the shifted targets still in place, every position except the
+last could simply read its own answer.
+
 ## Watch out: model size vs data size
 
 The default architecture is GPT-2-small sized (`n_embd` 768, 12 layers, 12 heads). That's about 85M
