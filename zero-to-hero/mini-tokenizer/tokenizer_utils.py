@@ -1,10 +1,11 @@
 import unicodedata
 
-def get_stats(ids, stats=None):
+def get_stats(ids, stats=None, count=1):
   """
   Given a list of integers, return a dictionary of counts of consecutive pairs
   Example: [1, 2, 3, 1, 2] -> {(1, 2): 2, (2, 3): 1, (3, 1): 1}
   Optionally allows to update an existing dictionary of counts
+  count: how many times this ids sequence occurs, so repeats need only be scanned once
   """
   # return Counter(zip(ids, ids[1:]))
   if stats is None:
@@ -13,7 +14,7 @@ def get_stats(ids, stats=None):
   for i in range(len(ids) - 1):
     a, b = ids[i], ids[i + 1]
     pair = (a, b)
-    stats[pair] = stats.get(pair, 0) + 1
+    stats[pair] = stats.get(pair, 0) + count
   return stats
 
 

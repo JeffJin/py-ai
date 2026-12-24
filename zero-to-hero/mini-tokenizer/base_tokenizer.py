@@ -5,8 +5,7 @@ class Tokenizer:
 
   def __init__(self):
     # default: vocab size of 256 (all bytes), no merges, no patterns
-    self.bpe_map = {}  # (int, int) -> int
-    self.reversed_bpe_map = {}  # int -> (int, int)
+    self.merges = {}  # (int, int) -> int
     self.pattern = ""  # str
     self.special_tokens = {}  # str -> int, e.g. {'<|endoftext|>': 100257}
     self.vocab = self._build_vocab()  # int -> bytes
@@ -26,7 +25,7 @@ class Tokenizer:
   def _build_vocab(self):
     # vocab is simply and deterministically derived from merges
     vocab = {id: bytes([id]) for id in range(256)}
-    for (a, b), idx in self.bpe_map.items():
+    for (a, b), idx in self.merges.items():
       vocab[idx] = vocab[a] + vocab[b]   
     for st, idx in self.special_tokens.items():
       vocab[idx] = st.encode('utf-8')
@@ -41,7 +40,7 @@ class Tokenizer:
     """
     # write the model: to be used in load() later
     model_file = file_prefix + ".model"
-    with open(model_file, 'w') as f:
+    with open(model_file, 'w', encoding="utf-8") as f:
       # write the version, pattern and merges, that's all that's needed
       f.write("mini_tokenizer v1\n")
       f.write(f"{self.pattern}\n")

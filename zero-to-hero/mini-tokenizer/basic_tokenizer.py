@@ -17,7 +17,8 @@ class BasicTokenizer(Tokenizer):
     new_token = self.BASE_VOCAB_SIZE
     ids = list(map(int, text.encode('utf-8')))
     merges = {}
-    reversed_merges = {}
+    self.merges = {}
+    self.vocab = self._build_vocab()  # start from the 256 bytes, also when retraining
     for i in range(num_merges):
       stats = get_stats(ids)
       if not stats:
@@ -25,35 +26,33 @@ class BasicTokenizer(Tokenizer):
       pair = max(stats, key=stats.get)
       ids = merge(ids, pair, new_token)
       merges[pair] = new_token
-      reversed_merges[new_token] = pair
       self.vocab[new_token] = self.vocab[pair[0]] + self.vocab[pair[1]]
       # prints
       if verbose:
         decoded = self.decode([new_token])
         print(f"merge {i + 1}/{num_merges}: {pair} -> {new_token} (decoded: {decoded}) had {stats[pair]} occurrences")
-    new_token += 1
+      new_token += 1
     self.merges = merges
-    self.reversed_merges = reversed_merges
 
   def train_threshold(self, text, threshold=5):
     new_token = self.BASE_VOCAB_SIZE
     ids = list(map(int, text.encode('utf-8')))
+    self.merges = {}
 
     while True:
       stats = get_stats(ids)
       if not stats:
         break
 
-      (a, b), freq = stats.most_common(1)[0]
-      if freq < threshold:
+      pair = max(stats, key=stats.get)
+      if stats[pair] < threshold:
         break
 
-      ids = merge(ids, (a, b), new_token)
-      self.reversed_merges[(a, b)] = new_token
-      self.merges[new_token] = (a, b)
-
+      ids = merge(ids, pair, new_token)
+      self.merges[pair] = new_token
       new_token += 1
 
+    self.vocab = self._build_vocab()
     return ids
 
   def decode(self, ids):
@@ -67,9 +66,9 @@ class BasicTokenizer(Tokenizer):
     while len(ids) >= 2:
       # find the pair with the lowest merge index
       stats = get_stats(ids)
-      pair = min(stats, key=lambda p: self.bpe_map.get(p, float('inf')))
-      if pair not in self.bpe_map:
+      pair = min(stats, key=lambda p: self.merges.get(p, float('inf')))
+      if pair not in self.merges:
         break
-      idx = self.bpe_map[pair]
+      idx = self.merges[pair]
       ids = merge(ids, pair, idx)
     return ids

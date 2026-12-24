@@ -1,3 +1,4 @@
+from collections import Counter
 import torch
 import regex
 from base_tokenizer import Tokenizer
@@ -22,6 +23,12 @@ class RegexTokenizer(Tokenizer):
     self.special_tokens = special_tokens
     self.inverse_special_tokens = {v: k for k, v in special_tokens.items()}
 
+  def load(self, model_file):
+    super().load(model_file)
+    # the base class restores pattern and special_tokens; rebuild what is derived from them
+    self.compiled_pattern = regex.compile(self.pattern)
+    self.inverse_special_tokens = {v: k for k, v in self.special_tokens.items()}
+
   # split the text into chunks using the GPT4 regex pattern
   def pre_tokenize(self, text):
     output = regex.findall(self.compiled_pattern, text)
@@ -38,13 +45,16 @@ class RegexTokenizer(Tokenizer):
     merges = {}
     # Split text into GPT-4-compatible regex chunks first, then encode each chunk as a list
     # of byte ids. This keeps the algorithm aligned with how text is later tokenized.
-    sub_texts = self.pre_tokenize(text)
-    chunk_ids = [list(map(int, sub_t.encode('utf-8'))) for sub_t in sub_texts]
+    # Most chunks are repeated words, so keep each distinct chunk once with its count: the
+    # pair counts, and so the learned merges, are the same, with far fewer chunks to scan.
+    chunk_counts = Counter(self.pre_tokenize(text))
+    chunk_ids = [list(map(int, sub_t.encode('utf-8'))) for sub_t in chunk_counts]
+    counts = list(chunk_counts.values())
     new_token = self.BASE_VOCAB_SIZE # 256 as starting point
     while  new_token < self.BASE_VOCAB_SIZE + num_merges:
       stats = {}
-      for ids in chunk_ids:
-        stats = get_stats(ids, stats)
+      for ids, count in zip(chunk_ids, counts):
+        stats = get_stats(ids, stats, count)
       # If no pairs remain, training is done.
       if not stats:
         break
@@ -103,7 +113,10 @@ class RegexTokenizer(Tokenizer):
     # data = b''.join(self.vocab[token_id] for id in ids)
     data = b''
     for id in ids:
-      data += self.vocab[id]
+      if id in self.inverse_special_tokens:
+        data += self.inverse_special_tokens[id].encode('utf-8')
+      else:
+        data += self.vocab[id]
     return data.decode('utf-8', errors='replace')
 
   def encode_ordinary(self, text):
@@ -112,9 +125,11 @@ class RegexTokenizer(Tokenizer):
     text_chunks = regex.findall(self.compiled_pattern, text)
     # all chunks of text are encoded separately, then results are joined
     ids = []
+    cache = {}  # chunk -> ids, so a repeated word is merged only once
     for chunk in text_chunks:
-      chunk_ids = self._encode_chunk(chunk)
-      ids.extend(chunk_ids)
+      if chunk not in cache:
+        cache[chunk] = self._encode_chunk(chunk)
+      ids.extend(cache[chunk])
     return ids
 
   # returns a list of token ids for the input text,
@@ -157,7 +172,7 @@ class RegexTokenizer(Tokenizer):
       if chunk in special:
         ids.append(special[chunk])
       else:
-        ids.extend(self._encode_chunk(chunk))
+        ids.extend(self.encode_ordinary(chunk))
     return ids
 
   def _encode_chunk(self, text_chunk):
