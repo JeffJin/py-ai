@@ -59,7 +59,7 @@ y = torch.stack([data[i+1:i+block_size+1] for i in ix])  # x shifted left by one
 
 ## BERT vs GPT: two ways to pre-train
 
-Next-token prediction is the GPT objective, and mini_gpt's default. It isn't the only option. All
+Next-token prediction is the GPT objective, the one mini_gpt uses. It isn't the only option. All
 self-supervised pre-training hides part of the text and trains the model to recover it; GPT and BERT differ
 in *which* part they hide.
 
@@ -75,7 +75,7 @@ random token, and 10% are left unchanged. The loss covers only the picked positi
 The original BERT also trained on *next sentence prediction* (did sentence B really follow sentence A?).
 RoBERTa later dropped it with no loss in quality.
 
-| | GPT (`objective = 'gpt'`) | BERT (`objective = 'bert'`) |
+| | GPT (`mini_gpt.py`) | BERT (`mini_bert.py`) |
 |---|---|---|
 | Attention | causal (`tril` mask in `Head.forward`) | bidirectional, no causal mask |
 | Input | original text | corrupted text |
@@ -91,10 +91,11 @@ RoBERTa later dropped it with no loss in quality.
   next token is a model of whole texts, and `generate` can sample from it one token at a time. BERT's
   conditionals don't factorise the text in this way, so it has no natural sampling order.
 
-**Trying both in mini_gpt.** Set `objective` at the top of the script to `'gpt'` (the default) or `'bert'`. The
-embeddings, Transformer blocks and training loop are shared. BERT mode changes only four things:
+**Trying both.** Run [`makemore/mini_gpt.py`](../makemore/mini_gpt.py) or
+[`makemore/mini_bert.py`](../makemore/mini_bert.py). The embeddings, Transformer blocks and training loop are the
+same code in both; `mini_bert.py` just uses smaller sizes. The BERT objective changes only four things:
 
-1. `Head.forward` skips the causal `masked_fill`.
+1. `Head.forward` has no causal `masked_fill`.
 2. The vocabulary gains a `[MASK]` token, going from 65 to 66. `decode` shows it as `_`.
 3. `get_batch` calls `mask_tokens`, which corrupts `x` and sets `y` to the original token at picked positions
    and −100 everywhere else (`F.cross_entropy` ignores −100 by default).

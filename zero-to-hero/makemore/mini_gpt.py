@@ -23,22 +23,11 @@ n_head = 12 # GPT-2 small: 12 (head_size = 768 // 12 = 64)
 n_layer = 12 # GPT-2 small: 12
 dropout = 0.1 # GPT-2: 0.1
 pos_encoding = 'learned' # 'learned' (GPT-2: trained table), 'sinusoidal' (original Transformer: fixed sin/cos) or 'rope' (LLaMA: rotate q and k)
-objective = 'gpt' # 'gpt' (causal: predict the next token) or 'bert' (masked: recover hidden tokens from both sides)
 attention = 'manual' # 'manual' (the written-out softmax(q·kᵀ/√d)·v in Head) or 'flash' (PyTorch's fused version: same result, never stores the T×T matrix)
 use_bf16 = False # True: run matrix math in 16-bit bfloat16 (half the memory, faster on CUDA GPUs from the RTX 30 series on); weights stay 32-bit
-mask_prob = 0.15 # 'bert' only: fraction of positions picked as prediction targets (BERT: 0.15)
 dataset = 'tinystories' # 'tinystories' (22 MB of simple stories) or 'shakespeare' (1 MB)
 bpe_vocab_size = {'shakespeare': 512, 'tinystories': 2048}[dataset] # 256 bytes + learned merges (GPT-2: 50257)
-if objective == 'bert': # a small model that trains in minutes; the GPT-2 sizes above are far too big for this data
-    block_size = 128
-    n_embd = 256
-    n_head = 4
-    n_layer = 4
-    learning_rate = 1e-3
-    eval_iters = 50
 # ------------
-if objective not in ('gpt', 'bert'):
-    raise ValueError(f"objective must be 'gpt' or 'bert', got {objective!r}")
 if attention not in ('manual', 'flash'):
     raise ValueError(f"attention must be 'manual' or 'flash', got {attention!r}")
 
@@ -69,30 +58,12 @@ else:
 encode = tokenizer.encode # encoder: take a string, output a list of integers
 decode = tokenizer.decode # decoder: take a list of integers, output a string
 
-# BERT needs one extra token, [MASK], that never occurs in the text. It takes the id after the last BPE token.
-n_tokens = len(tokenizer.vocab)
-vocab_size = n_tokens
-mask_token = n_tokens
-if objective == 'bert':
-    vocab_size = n_tokens + 1
-    tokenizer.vocab[mask_token] = b'_' # how decode displays [MASK]
+vocab_size = len(tokenizer.vocab)
 
 train_data = torch.tensor(encode(train_text), dtype=torch.long)
 val_data = torch.tensor(encode(val_text), dtype=torch.long)
 # losses are per token; divide by this to compare with a character-level model
 print(f"{len(text) / (len(train_data) + len(val_data)):.2f} characters per token")
-
-def mask_tokens(tokens):
-    """ BERT's corruption. Pick mask_prob of the positions as targets, and of those replace
-        80% with [MASK], 10% with a random token, and leave 10% unchanged.
-    Returns x (the corrupted input) and y (the original token at picked positions, -100 elsewhere;
-    F.cross_entropy skips -100 by default, so only picked positions count in the loss). """
-    picked = torch.rand(tokens.shape) < mask_prob
-    y = tokens.masked_fill(~picked, -100)
-    r = torch.rand(tokens.shape) # one draw per position decides which of the three cases applies
-    x = tokens.masked_fill(picked & (r < 0.8), mask_token)
-    x = torch.where(picked & (r >= 0.8) & (r < 0.9), torch.randint(n_tokens, tokens.shape), x)
-    return x, y
 
 # data loading
 def get_batch(split):
@@ -100,10 +71,7 @@ def get_batch(split):
     data = train_data if split == 'train' else val_data
     ix = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i:i+block_size] for i in ix])
-    if objective == 'bert':
-        x, y = mask_tokens(x) # targets are the hidden tokens themselves, not shifted
-    else:
-        y = torch.stack([data[i+1:i+block_size+1] for i in ix]) # x shifted left by one
+    y = torch.stack([data[i+1:i+block_size+1] for i in ix]) # x shifted left by one
     x, y = x.to(device), y.to(device)
     return x, y
 
@@ -120,26 +88,6 @@ def estimate_loss():
         out[split] = losses.mean()
     model.train()
     return out
-
-@torch.no_grad()
-def mask_accuracy():
-    """ 'bert' only: how often the model recovers a [MASK] in the val text, over eval_iters batches.
-    Returns top-1 accuracy, top-5 accuracy, and the baseline of always guessing the most common token. """
-    model.eval()
-    most_common = train_data.bincount().argmax().item()
-    top1 = top5 = base = total = 0
-    for _ in range(eval_iters):
-        x, y = get_batch('val')
-        hidden = x == mask_token # skip the picked tokens that were left visible or replaced at random
-        logits, _ = model(x)
-        answer = y[hidden]                                     # (N,)
-        best5 = logits[hidden][:, :n_tokens].topk(5).indices   # (N, 5), most likely first
-        top1 += (best5[:, 0] == answer).sum().item()
-        top5 += (best5 == answer[:, None]).sum().item()
-        base += (answer == most_common).sum().item()
-        total += len(answer)
-    model.train()
-    return top1 / total, top5 / total, base / total
 
 def rope_cache(max_len, d, base=10000.0):
     """ cos/sin tables for Rotary Position Embedding (Su et al., 2021, "RoFormer").
@@ -186,7 +134,7 @@ class Head(nn.Module):
         self.key = nn.Linear(n_embd, head_size, bias=False)
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
-        if objective == 'gpt' and attention == 'manual': # BERT attends in both directions, so it has no causal mask; 'flash' builds its own
+        if attention == 'manual': # 'flash' builds its own causal mask
             self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)))
         # the shared RotaryEmbedding (or None). Assigning the same module object in every head
         # registers it in each, but PyTorch stores a reference, so its buffers exist once.
@@ -211,13 +159,11 @@ class Head(nn.Module):
             # them, so memory grows with T, not T². On CUDA it uses the FlashAttention kernel when the inputs
             # are 16-bit (use_bf16 = True), and a similar memory-efficient kernel for 32-bit inputs.
             return F.scaled_dot_product_attention(q, k, v, dropout_p=dropout if self.training else 0.0,
-                                                  is_causal=(objective == 'gpt')) # (B,T,hs)
+                                                  is_causal=True) # (B,T,hs)
         # compute attention scores ("affinities")
         wei = q @ k.transpose(-2,-1) * k.shape[-1]**-0.5 # (B, T, hs) @ (B, hs, T) -> (B, T, T), q @ k.t ← entry [m, n] = q'_m · k'_n, which depends only on m − n
-        if objective == 'gpt':
-            # GPT's input contains the answers one step to the right, so block attention to them.
-            # BERT's answers were already removed from the input by mask_tokens.
-            wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf')) # (B, T, T)
+        # the input contains the answers one step to the right, so block attention to them
+        wei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf')) # (B, T, T)
         wei = F.softmax(wei, dim=-1) # (B, T, T)
         wei = self.dropout(wei)
         # perform the weighted aggregation of the values
@@ -361,22 +307,7 @@ class GPTLanguageModel(nn.Module):
 
         return logits, loss
 
-    @torch.no_grad()
-    def fill_mask(self, idx):
-        """ 'bert' only: replace every [MASK] in idx (B, T), T <= block_size, with the most likely
-        token. All blanks are filled in one pass, each independently of the others. """
-        if objective != 'bert':
-            raise RuntimeError("fill_mask needs objective = 'bert'")
-        was_training = self.training
-        self.eval() # turn dropout off for the predictions
-        logits, _ = self(idx) # (B, T, vocab_size)
-        self.train(was_training)
-        best = logits[:, :, :n_tokens].argmax(dim=-1) # (B, T), never predicting [MASK] itself
-        return torch.where(idx == mask_token, best, idx)
-
     def generate(self, idx, max_new_tokens):
-        if objective != 'gpt':
-            raise RuntimeError("generate needs objective = 'gpt': BERT never learns p(next token | past)")
         # idx is (B, T) array of indices in the current context
         for _ in range(max_new_tokens):
             # crop idx to the last block_size tokens
@@ -417,20 +348,7 @@ for iter in range(max_iters):
     loss.backward()
     optimizer.step()
 
-if objective == 'gpt':
-    # generate from the model
-    context = torch.tensor([encode('\n')], dtype=torch.long, device=device) # (1, 1): start from a newline
-    print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
-    #open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
-else:
-    # hide some tokens of the validation text and let the model fill them in
-    original = val_data[:min(block_size, 500)].unsqueeze(0).to(device) # (1, T)
-    hidden = torch.rand(original.shape, device=device) < mask_prob
-    masked = original.masked_fill(hidden, mask_token)
-    filled = m.fill_mask(masked)
-    print('--- masked ---', decode(masked[0].tolist()), sep='\n')
-    print('--- filled ---', decode(filled[0].tolist()), sep='\n')
-    print('--- original ---', decode(original[0].tolist()), sep='\n')
-    # one passage is too few blanks to judge by, so measure over many val batches
-    top1, top5, base = mask_accuracy()
-    print(f"recovered hidden tokens: top-1 {top1:.1%}, top-5 {top5:.1%} (always guessing the most common token: {base:.1%})")
+# generate from the model
+context = torch.tensor([encode('\n')], dtype=torch.long, device=device) # (1, 1): start from a newline
+print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
+#open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
