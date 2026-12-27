@@ -33,37 +33,40 @@ if attention not in ('manual', 'flash'):
 
 torch.manual_seed(1337)
 
-# shakespeare: wget https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
-# tinystories: curl -L -o tinystories.txt https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt
-#              (22 MB of short, simple stories. It is the dataset's validation file; here it is split into our own train and val)
-data_file = {'shakespeare': 'input.txt', 'tinystories': 'tinystories.txt'}[dataset]
-with open(os.path.join(here, data_file), 'r', encoding='utf-8') as f:
-    text = f.read()
-text = text.replace('<|endoftext|>', '') # the separator between stories
+# Data loading and training run only when this file is the main script. Another script can
+# `import mini_gpt` for the model classes alone, without loading TinyStories (lora_finetune.py does).
+if __name__ == '__main__':
+    # shakespeare: wget https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
+    # tinystories: curl -L -o tinystories.txt https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStoriesV2-GPT4-valid.txt
+    #              (22 MB of short, simple stories. It is the dataset's validation file; here it is split into our own train and val)
+    data_file = {'shakespeare': 'input.txt', 'tinystories': 'tinystories.txt'}[dataset]
+    with open(os.path.join(here, data_file), 'r', encoding='utf-8') as f:
+        text = f.read()
+    text = text.replace('<|endoftext|>', '') # the separator between stories
 
-# Train and test splits. Split the text before tokenizing, so the tokenizer never learns from the val text
-n = int(0.9*len(text)) # first 90% will be train, rest val
-train_text, val_text = text[:n], text[n:]
+    # Train and test splits. Split the text before tokenizing, so the tokenizer never learns from the val text
+    n = int(0.9*len(text)) # first 90% will be train, rest val
+    train_text, val_text = text[:n], text[n:]
 
-# BPE tokenizer: learn the merges once, then reuse the saved file on later runs.
-# Delete the .model file if the data file changes: the merges, and so the meaning of every id, depend on it.
-tokenizer = RegexTokenizer()
-tokenizer_prefix = os.path.join(here, f'{dataset}_bpe{bpe_vocab_size}')
-if os.path.exists(tokenizer_prefix + '.model'):
-    tokenizer.load(tokenizer_prefix + '.model')
-else:
-    print('training the tokenizer...')
-    tokenizer.train(train_text, bpe_vocab_size)
-    tokenizer.save(tokenizer_prefix)
-encode = tokenizer.encode # encoder: take a string, output a list of integers
-decode = tokenizer.decode # decoder: take a list of integers, output a string
+    # BPE tokenizer: learn the merges once, then reuse the saved file on later runs.
+    # Delete the .model file if the data file changes: the merges, and so the meaning of every id, depend on it.
+    tokenizer = RegexTokenizer()
+    tokenizer_prefix = os.path.join(here, f'{dataset}_bpe{bpe_vocab_size}')
+    if os.path.exists(tokenizer_prefix + '.model'):
+        tokenizer.load(tokenizer_prefix + '.model')
+    else:
+        print('training the tokenizer...')
+        tokenizer.train(train_text, bpe_vocab_size)
+        tokenizer.save(tokenizer_prefix)
+    encode = tokenizer.encode # encoder: take a string, output a list of integers
+    decode = tokenizer.decode # decoder: take a list of integers, output a string
 
-vocab_size = len(tokenizer.vocab)
+    vocab_size = len(tokenizer.vocab)
 
-train_data = torch.tensor(encode(train_text), dtype=torch.long)
-val_data = torch.tensor(encode(val_text), dtype=torch.long)
-# losses are per token; divide by this to compare with a character-level model
-print(f"{len(text) / (len(train_data) + len(val_data)):.2f} characters per token")
+    train_data = torch.tensor(encode(train_text), dtype=torch.long)
+    val_data = torch.tensor(encode(val_text), dtype=torch.long)
+    # losses are per token; divide by this to compare with a character-level model
+    print(f"{len(text) / (len(train_data) + len(val_data)):.2f} characters per token")
 
 # data loading
 def get_batch(split):
@@ -135,7 +138,9 @@ class Head(nn.Module):
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
         if attention == 'manual': # 'flash' builds its own causal mask
-            self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)))
+            # persistent=False: a fixed table rebuilt from block_size, so it stays out of saved checkpoints
+            # (and a checkpoint saved with 'manual' attention loads into a 'flash' model, which has no mask)
+            self.register_buffer('tril', torch.tril(torch.ones(block_size, block_size)), persistent=False)
         # the shared RotaryEmbedding (or None). Assigning the same module object in every head
         # registers it in each, but PyTorch stores a reference, so its buffers exist once.
         self.rope = rope
@@ -324,31 +329,38 @@ class GPTLanguageModel(nn.Module):
             idx = torch.cat((idx, idx_next), dim=1) # (B, T+1)
         return idx
 
-model = GPTLanguageModel()
-m = model.to(device)
-# print the number of parameters in the model
-print(sum(p.numel() for p in m.parameters())/1e6, 'M parameters')
+if __name__ == '__main__':
+    model = GPTLanguageModel()
+    m = model.to(device)
+    # print the number of parameters in the model
+    print(sum(p.numel() for p in m.parameters())/1e6, 'M parameters')
 
-# create a PyTorch optimizer
-optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
+    # create a PyTorch optimizer
+    optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
-for iter in range(max_iters):
+    for iter in range(max_iters):
 
-    # every once in a while evaluate the loss on train and val sets
-    if iter % eval_interval == 0 or iter == max_iters - 1:
-        losses = estimate_loss()
-        print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+        # every once in a while evaluate the loss on train and val sets
+        if iter % eval_interval == 0 or iter == max_iters - 1:
+            losses = estimate_loss()
+            print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 
-    # sample a batch of data
-    xb, yb = get_batch('train')
+        # sample a batch of data
+        xb, yb = get_batch('train')
 
-    # evaluate the loss
-    logits, loss = model(xb, yb)
-    optimizer.zero_grad(set_to_none=True)
-    loss.backward()
-    optimizer.step()
+        # evaluate the loss
+        logits, loss = model(xb, yb)
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
 
-# generate from the model
-context = torch.tensor([encode('\n')], dtype=torch.long, device=device) # (1, 1): start from a newline
-print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
-#open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
+    # save the trained weights, with the settings needed to rebuild the model (lora_finetune.py loads this)
+    checkpoint_path = os.path.join(here, f'ckpt_{dataset}.pt')
+    config = {k: globals()[k] for k in ('vocab_size', 'block_size', 'n_embd', 'n_head', 'n_layer', 'dropout', 'pos_encoding')}
+    torch.save({'model': model.state_dict(), 'config': config, 'tokenizer': os.path.basename(tokenizer_prefix) + '.model'}, checkpoint_path)
+    print(f"saved {checkpoint_path}")
+
+    # generate from the model
+    context = torch.tensor([encode('\n')], dtype=torch.long, device=device) # (1, 1): start from a newline
+    print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
+    #open('more.txt', 'w').write(decode(m.generate(context, max_new_tokens=10000)[0].tolist()))
