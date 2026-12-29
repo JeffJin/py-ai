@@ -1,5 +1,4 @@
 *-pycharm-support-libs/
 __pycache__/
-
-# model checkpoints from mini_gpt.py and lora_finetune.py (a full-size one is too big for GitHub)
 zero-to-hero/makemore/*.pt
+zero-to-hero/makemore/*.pt.tmp
