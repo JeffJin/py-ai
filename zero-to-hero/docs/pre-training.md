@@ -124,6 +124,6 @@ once or a few times, which is why training loss there tracks generalisation. For
 like Karpathy's original settings (`n_embd` 384, 6 layers, `block_size` 256, about 10M parameters) is a
 better fit for the data size.
 
-**For fine-tuning later:** the script doesn't save its weights. Adding
-`torch.save(model.state_dict(), ...)` after the training loop would give you a checkpoint to fine-tune on
-another dataset. That's the "pre-train once, adapt many times" pattern behind real LLMs.
+**For fine-tuning later:** the script saves its weights to `makemore/{dataset}_{objective}.pt` each time the
+validation loss reaches a new low (`save_checkpoint = True`). [`makemore/finetune.py`](../makemore/finetune.py)
+loads that checkpoint and fine-tunes it on Shakespeare, using the same tokenizer. That's the "pre-train once, adapt many times" pattern behind real LLMs.

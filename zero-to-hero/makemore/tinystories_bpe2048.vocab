@@ -1,0 +1,2048 @@
+[\u0000] 0
+[\u0001] 1
+[\u0002] 2
+[\u0003] 3
+[\u0004] 4
+[\u0005] 5
+[\u0006] 6
+[\u0007] 7
+[\u0008] 8
+[\u0009] 9
+[\u000a] 10
+[\u000b] 11
+[\u000c] 12
+[\u000d] 13
+[\u000e] 14
+[\u000f] 15
+[\u0010] 16
+[\u0011] 17
+[\u0012] 18
+[\u0013] 19
+[\u0014] 20
+[\u0015] 21
+[\u0016] 22
+[\u0017] 23
+[\u0018] 24
+[\u0019] 25
+[\u001a] 26
+[\u001b] 27
+[\u001c] 28
+[\u001d] 29
+[\u001e] 30
+[\u001f] 31
+[ ] 32
+[!] 33
+["] 34
+[#] 35
+[$] 36
+[%] 37
+[&] 38
+['] 39
+[(] 40
+[)] 41
+[*] 42
+[+] 43
+[,] 44
+[-] 45
+[.] 46
+[/] 47
+[0] 48
+[1] 49
+[2] 50
+[3] 51
+[4] 52
+[5] 53
+[6] 54
+[7] 55
+[8] 56
+[9] 57
+[:] 58
+[;] 59
+[<] 60
+[=] 61
+[>] 62
+[?] 63
+[@] 64
+[A] 65
+[B] 66
+[C] 67
+[D] 68
+[E] 69
+[F] 70
+[G] 71
+[H] 72
+[I] 73
+[J] 74
+[K] 75
+[L] 76
+[M] 77
+[N] 78
+[O] 79
+[P] 80
+[Q] 81
+[R] 82
+[S] 83
+[T] 84
+[U] 85
+[V] 86
+[W] 87
+[X] 88
+[Y] 89
+[Z] 90
+[[] 91
+[\] 92
+[]] 93
+[^] 94
+[_] 95
+[`] 96
+[a] 97
+[b] 98
+[c] 99
+[d] 100
+[e] 101
+[f] 102
+[g] 103
+[h] 104
+[i] 105
+[j] 106
+[k] 107
+[l] 108
+[m] 109
+[n] 110
+[o] 111
+[p] 112
+[q] 113
+[r] 114
+[s] 115
+[t] 116
+[u] 117
+[v] 118
+[w] 119
+[x] 120
+[y] 121
+[z] 122
+[{] 123
+[|] 124
+[}] 125
+[~] 126
+[\u007f] 127
+[�] 128
+[�] 129
+[�] 130
+[�] 131
+[�] 132
+[�] 133
+[�] 134
+[�] 135
+[�] 136
+[�] 137
+[�] 138
+[�] 139
+[�] 140
+[�] 141
+[�] 142
+[�] 143
+[�] 144
+[�] 145
+[�] 146
+[�] 147
+[�] 148
+[�] 149
+[�] 150
+[�] 151
+[�] 152
+[�] 153
+[�] 154
+[�] 155
+[�] 156
+[�] 157
+[�] 158
+[�] 159
+[�] 160
+[�] 161
+[�] 162
+[�] 163
+[�] 164
+[�] 165
+[�] 166
+[�] 167
+[�] 168
+[�] 169
+[�] 170
+[�] 171
+[�] 172
+[�] 173
+[�] 174
+[�] 175
+[�] 176
+[�] 177
+[�] 178
+[�] 179
+[�] 180
+[�] 181
+[�] 182
+[�] 183
+[�] 184
+[�] 185
+[�] 186
+[�] 187
+[�] 188
+[�] 189
+[�] 190
+[�] 191
+[�] 192
+[�] 193
+[�] 194
+[�] 195
+[�] 196
+[�] 197
+[�] 198
+[�] 199
+[�] 200
+[�] 201
+[�] 202
+[�] 203
+[�] 204
+[�] 205
+[�] 206
+[�] 207
+[�] 208
+[�] 209
+[�] 210
+[�] 211
+[�] 212
+[�] 213
+[�] 214
+[�] 215
+[�] 216
+[�] 217
+[�] 218
+[�] 219
+[�] 220
+[�] 221
+[�] 222
+[�] 223
+[�] 224
+[�] 225
+[�] 226
+[�] 227
+[�] 228
+[�] 229
+[�] 230
+[�] 231
+[�] 232
+[�] 233
+[�] 234
+[�] 235
+[�] 236
+[�] 237
+[�] 238
+[�] 239
+[�] 240
+[�] 241
+[�] 242
+[�] 243
+[�] 244
+[�] 245
+[�] 246
+[�] 247
+[�] 248
+[�] 249
+[�] 250
+[�] 251
+[�] 252
+[�] 253
+[�] 254
+[�] 255
+[ ][t] -> [ t] 256
+[h][e] -> [he] 257
+[ ][a] -> [ a] 258
+[ ][s] -> [ s] 259
+[ ][w] -> [ w] 260
+[ t][he] -> [ the] 261
+[n][d] -> [nd] 262
+[e][d] -> [ed] 263
+[ ][b] -> [ b] 264
+[ t][o] -> [ to] 265
+[ a][nd] -> [ and] 266
+[ ][h] -> [ h] 267
+[ ][f] -> [ f] 268
+[ ][T] -> [ T] 269
+[i][n] -> [in] 270
+[ w][a] -> [ wa] 271
+[i][t] -> [it] 272
+[r][e] -> [re] 273
+[o][u] -> [ou] 274
+[ ][l] -> [ l] 275
+[ ][d] -> [ d] 276
+[ ][c] -> [ c] 277
+[ ][p] -> [ p] 278
+[a][y] -> [ay] 279
+[ ][m] -> [ m] 280
+[ wa][s] -> [ was] 281
+[e][r] -> [er] 282
+[ T][he] -> [ The] 283
+[o][m] -> [om] 284
+[ ][he] -> [ he] 285
+[i][s] -> [is] 286
+[ ][n] -> [ n] 287
+[i][m] -> [im] 288
+[o][n] -> [on] 289
+[a][r] -> [ar] 290
+[ s][a] -> [ sa] 291
+[.][\u000a] -> [.\u000a] 292
+[l][l] -> [ll] 293
+[i][d] -> [id] 294
+[ h][a] -> [ ha] 295
+[ ][g] -> [ g] 296
+[a][t] -> [at] 297
+[ ][S] -> [ S] 298
+[in][g] -> [ing] 299
+[o][t] -> [ot] 300
+[e][n] -> [en] 301
+[a][n] -> [an] 302
+[l][e] -> [le] 303
+[o][r] -> [or] 304
+[i][r] -> [ir] 305
+[a][m] -> [am] 306
+[ ][H] -> [ H] 307
+[e][t] -> [et] 308
+[ ][it] -> [ it] 309
+[ t][h] -> [ th] 310
+[i][g] -> [ig] 311
+[ The][y] -> [ They] 312
+[ p][l] -> [ pl] 313
+[ H][e] -> [ He] 314
+[ ][in] -> [ in] 315
+[i][l] -> [il] 316
+[ ]["] -> [ "] 317
+[o][w] -> [ow] 318
+[v][er] -> [ver] 319
+[r][i] -> [ri] 320
+[ ][u] -> [ u] 321
+[ pl][ay] -> [ play] 322
+[u][t] -> [ut] 323
+[it][h] -> [ith] 324
+[ sa][id] -> [ said] 325
+[ d][ay] -> [ day] 326
+[ b][e] -> [ be] 327
+[ w][ith] -> [ with] 328
+[p][p] -> [pp] 329
+[O][n] -> [On] 330
+[ ][o] -> [ o] 331
+[ ][y] -> [ y] 332
+[k][ed] -> [ked] 333
+[o][o] -> [oo] 334
+[ ][r] -> [ r] 335
+[ he][r] -> [ her] 336
+[c][e] -> [ce] 337
+[ T][im] -> [ Tim] 338
+[l][d] -> [ld] 339
+[ h][is] -> [ his] 340
+[ ][I] -> [ I] 341
+[ S][he] -> [ She] 342
+[ s][t] -> [ st] 343
+[k][e] -> [ke] 344
+[ ][e] -> [ e] 345
+[ b][ig] -> [ big] 346
+[n][t] -> [nt] 347
+[c][k] -> [ck] 348
+[ver][y] -> [very] 349
+[ y][ou] -> [ you] 350
+[s][t] -> [st] 351
+[v][e] -> [ve] 352
+[e][nd] -> [end] 353
+[u][n] -> [un] 354
+[ ha][pp] -> [ happ] 355
+[ ][on] -> [ on] 356
+[a][ll] -> [all] 357
+[ri][end] -> [riend] 358
+[ f][riend] -> [ friend] 359
+[ the][y] -> [ they] 360
+[il][y] -> [ily] 361
+[ ][L] -> [ L] 362
+[ w][e] -> [ we] 363
+[ ha][d] -> [ had] 364
+[ u][p] -> [ up] 365
+[ l][i] -> [ li] 366
+[ n][ot] -> [ not] 367
+[he][r] -> [her] 368
+[ wa][nt] -> [ want] 369
+[it][t] -> [itt] 370
+[ o][f] -> [ of] 371
+[a][d] -> [ad] 372
+[ d][o] -> [ do] 373
+[ ][B] -> [ B] 374
+[s][e] -> [se] 375
+[ happ][y] -> [ happy] 376
+[.\u000a][\u000a] -> [.\u000a\u000a] 377
+[en][t] -> [ent] 378
+[ ][very] -> [ very] 379
+[e][s] -> [es] 380
+[ sa][w] -> [ saw] 381
+[ ][M] -> [ M] 382
+[On][e] -> [One] 383
+['][s] -> ['s] 384
+[ th][at] -> [ that] 385
+[ou][ld] -> [ould] 386
+[itt][le] -> [ittle] 387
+[ f][or] -> [ for] 388
+[ l][ittle] -> [ little] 389
+[ m][om] -> [ mom] 390
+[ s][o] -> [ so] 391
+[ s][h] -> [ sh] 392
+[ s][he] -> [ she] 393
+[im][e] -> [ime] 394
+[ n][am] -> [ nam] 395
+[c][h] -> [ch] 396
+[ t][ime] -> [ time] 397
+[ ][k] -> [ k] 398
+[ n][e] -> [ ne] 399
+[ou][nd] -> [ound] 400
+[.]["] -> [."] 401
+[ the][re] -> [ there] 402
+[ nam][ed] -> [ named] 403
+[ b][o] -> [ bo] 404
+[ s][m] -> [ sm] 405
+[ we][re] -> [ were] 406
+[ want][ed] -> [ wanted] 407
+[ L][ily] -> [ Lily] 408
+[ir][d] -> [ird] 409
+[ou][t] -> [out] 410
+[ friend][s] -> [ friends] 411
+[ b][ut] -> [ but] 412
+[v][ed] -> [ved] 413
+[ T][om] -> [ Tom] 414
+[T][he] -> [The] 415
+[h][t] -> [ht] 416
+[!]["] -> [!"] 417
+[ b][ird] -> [ bird] 418
+[e][l] -> [el] 419
+[a][ke] -> [ake] 420
+[ a][n] -> [ an] 421
+[a][l] -> [al] 422
+[ to][o] -> [ too] 423
+[om][e] -> [ome] 424
+[id][e] -> [ide] 425
+[ w][ent] -> [ went] 426
+[On][ce] -> [Once] 427
+[ w][h] -> [ wh] 428
+[ he][l] -> [ hel] 429
+[ a][ll] -> [ all] 430
+[ I][t] -> [ It] 431
+[u][g] -> [ug] 432
+[ hel][p] -> [ help] 433
+[u][e] -> [ue] 434
+[ ][A] -> [ A] 435
+[ ][is] -> [ is] 436
+[ l][oo] -> [ loo] 437
+[ up][on] -> [ upon] 438
+[ l][o] -> [ lo] 439
+[t][er] -> [ter] 440
+[r][y] -> [ry] 441
+[ to][y] -> [ toy] 442
+[o][re] -> [ore] 443
+[i][nd] -> [ind] 444
+[ f][un] -> [ fun] 445
+[g][et] -> [get] 446
+[i][ll] -> [ill] 447
+[am][e] -> [ame] 448
+[ a][s] -> [ as] 449
+[r][a] -> [ra] 450
+[ a][t] -> [ at] 451
+[ ][j] -> [ j] 452
+[get][her] -> [gether] 453
+[ d][id] -> [ did] 454
+[ c][at] -> [ cat] 455
+[ ][re] -> [ re] 456
+[ to][gether] -> [ together] 457
+[u][r] -> [ur] 458
+[a][ck] -> [ack] 459
+[ s][e] -> [ se] 460
+[l][y] -> [ly] 461
+[ t][re] -> [ tre] 462
+[ do][g] -> [ dog] 463
+[oo][d] -> [ood] 464
+[ c][ould] -> [ could] 465
+[t][ed] -> [ted] 466
+[i][c] -> [ic] 467
+[ b][all] -> [ ball] 468
+[ c][an] -> [ can] 469
+[ g][ir] -> [ gir] 470
+[ar][d] -> [ard] 471
+[ the][ir] -> [ their] 472
+[ gir][l] -> [ girl] 473
+[ar][k] -> [ark] 474
+[ play][ed] -> [ played] 475
+[m][y] -> [my] 476
+[e][c] -> [ec] 477
+[ h][im] -> [ him] 478
+[w][ay] -> [way] 479
+[ g][o] -> [ go] 480
+[ r][o] -> [ ro] 481
+[?]["] -> [?"] 482
+[he][d] -> [hed] 483
+[ l][e] -> [ le] 484
+[ k][n] -> [ kn] 485
+[ ][out] -> [ out] 486
+[a][in] -> [ain] 487
+[ f][r] -> [ fr] 488
+[he][n] -> [hen] 489
+[ a][re] -> [ are] 490
+['][t] -> ['t] 491
+[u][m] -> [um] 492
+[ bo][y] -> [ boy] 493
+[ sa][d] -> [ sad] 494
+[ the][m] -> [ them] 495
+[a][x] -> [ax] 496
+[u][l] -> [ul] 497
+[ tre][e] -> [ tree] 498
+[."][\u000a] -> [."\u000a] 499
+[ot][her] -> [other] 500
+[ou][g] -> [oug] 501
+[ ha][ve] -> [ have] 502
+[ lo][ved] -> [ loved] 503
+[ m][an] -> [ man] 504
+[ loo][ked] -> [ looked] 505
+[ c][l] -> [ cl] 506
+[ f][ound] -> [ found] 507
+[ s][p] -> [ sp] 508
+[on][e] -> [one] 509
+[ st][ar] -> [ star] 510
+[ s][c] -> [ sc] 511
+[ S][ue] -> [ Sue] 512
+[ow][n] -> [own] 513
+[ b][ack] -> [ back] 514
+[h][ing] -> [hing] 515
+[ M][ax] -> [ Max] 516
+[a][re] -> [are] 517
+[s][ide] -> [side] 518
+[ be][c] -> [ bec] 519
+[ li][ke] -> [ like] 520
+[ m][e] -> [ me] 521
+[f][ul] -> [ful] 522
+[o][p] -> [op] 523
+[on][g] -> [ong] 524
+[ p][ark] -> [ park] 525
+[ w][ould] -> [ would] 526
+[ li][ked] -> [ liked] 527
+[ig][ht] -> [ight] 528
+[r][ound] -> [round] 529
+[ f][a] -> [ fa] 530
+[ ][One] -> [ One] 531
+[el][t] -> [elt] 532
+[ f][elt] -> [ felt] 533
+[ l][a] -> [ la] 534
+[ B][ut] -> [ But] 535
+[ c][ar] -> [ car] 536
+[ m][ake] -> [ make] 537
+[ ][W] -> [ W] 538
+[e][ll] -> [ell] 539
+[ S][am] -> [ Sam] 540
+[ as][ked] -> [ asked] 541
+[i][ce] -> [ice] 542
+[om][et] -> [omet] 543
+[Y][ou] -> [You] 544
+[ar][ed] -> [ared] 545
+[a][g] -> [ag] 546
+[ star][ted] -> [ started] 547
+[ c][ame] -> [ came] 548
+[ se][e] -> [ see] 549
+[ ne][w] -> [ new] 550
+[oug][ht] -> [ought] 551
+[ n][o] -> [ no] 552
+[ B][en] -> [ Ben] 553
+[ou][se] -> [ouse] 554
+[ a][l] -> [ al] 555
+[il][ed] -> [iled] 556
+[ a][g] -> [ ag] 557
+[ ][other] -> [ other] 558
+[ g][ood] -> [ good] 559
+[p][ot] -> [pot] 560
+[ s][omet] -> [ somet] 561
+[ ][\u000a] -> [ \u000a] 562
+[o][b] -> [ob] 563
+[ sm][all] -> [ small] 564
+[ b][r] -> [ br] 565
+[s][s] -> [ss] 566
+[ sm][iled] -> [ smiled] 567
+[ad][e] -> [ade] 568
+[ri][ed] -> [ried] 569
+[ing][s] -> [ings] 570
+[ s][ay] -> [ say] 571
+[ f][ind] -> [ find] 572
+[ e][x] -> [ ex] 573
+[ w][or] -> [ wor] 574
+[ a][way] -> [ away] 575
+[ fr][om] -> [ from] 576
+[ th][ought] -> [ thought] 577
+[ S][pot] -> [ Spot] 578
+[ m][ade] -> [ made] 579
+[ c][o] -> [ co] 580
+[ h][ome] -> [ home] 581
+[ play][ing] -> [ playing] 582
+[ somet][hing] -> [ something] 583
+[t][y] -> [ty] 584
+[en][ed] -> [ened] 585
+[ wh][at] -> [ what] 586
+[.\u000a\u000a][\u000a] -> [.\u000a\u000a\u000a] 587
+[ e][very] -> [ every] 588
+[ p][ut] -> [ put] 589
+[ wa][l] -> [ wal] 590
+[a][ch] -> [ach] 591
+[ m][u] -> [ mu] 592
+[i][a] -> [ia] 593
+[oo][k] -> [ook] 594
+[i][e] -> [ie] 595
+[i][le] -> [ile] 596
+[ ][F] -> [ F] 597
+[u][c] -> [uc] 598
+[n][y] -> [ny] 599
+[ r][an] -> [ ran] 600
+[ d][own] -> [ down] 601
+[ ag][ain] -> [ again] 602
+[d][d] -> [dd] 603
+[ p][r] -> [ pr] 604
+[a][ve] -> [ave] 605
+[ toy][s] -> [ toys] 606
+[ar][n] -> [arn] 607
+[k][ing] -> [king] 608
+[ sc][ared] -> [ scared] 609
+[ too][k] -> [ took] 610
+[ la][ug] -> [ laug] 611
+[ ][J] -> [ J] 612
+[ s][ome] -> [ some] 613
+[ f][l] -> [ fl] 614
+[a][b] -> [ab] 615
+[ h][ouse] -> [ house] 616
+[i][f] -> [if] 617
+[ a][round] -> [ around] 618
+[u][re] -> [ure] 619
+[ s][w] -> [ sw] 620
+[ bo][x] -> [ box] 621
+[ou][d] -> [oud] 622
+[is][h] -> [ish] 623
+[ you][r] -> [ your] 624
+[ le][arn] -> [ learn] 625
+[re][t] -> [ret] 626
+[ s][un] -> [ sun] 627
+[i][ck] -> [ick] 628
+[e][p] -> [ep] 629
+[ li][ved] -> [ lived] 630
+[ th][ings] -> [ things] 631
+[ b][l] -> [ bl] 632
+[ ][You] -> [ You] 633
+[ the][n] -> [ then] 634
+[e][w] -> [ew] 635
+[ w][ill] -> [ will] 636
+[u][ck] -> [uck] 637
+[ m][y] -> [ my] 638
+[a][s] -> [as] 639
+[ w][hen] -> [ when] 640
+[pp][ed] -> [pped] 641
+[ a][b] -> [ ab] 642
+[,]["] -> [,"] 643
+[u][s] -> [us] 644
+[ g][et] -> [ get] 645
+[an][k] -> [ank] 646
+[T][im] -> [Tim] 647
+[T][h] -> [Th] 648
+[ l][ot] -> [ lot] 649
+[ c][h] -> [ ch] 650
+[ot][h] -> [oth] 651
+[a][p] -> [ap] 652
+[ t][ried] -> [ tried] 653
+[um][p] -> [ump] 654
+[uc][y] -> [ucy] 655
+[ wh][o] -> [ who] 656
+[ M][ia] -> [ Mia] 657
+[is][t] -> [ist] 658
+[ f][e] -> [ fe] 659
+[ kn][ow] -> [ know] 660
+[u][st] -> [ust] 661
+[it][ed] -> [ited] 662
+[ g][ot] -> [ got] 663
+[ ab][out] -> [ about] 664
+[ in][t] -> [ int] 665
+[ say][s] -> [ says] 666
+[ man][y] -> [ many] 667
+[all][y] -> [ally] 668
+[nd][er] -> [nder] 669
+[ r][ed] -> [ red] 670
+[ kn][ew] -> [ knew] 671
+[i][ve] -> [ive] 672
+[ p][ret] -> [ pret] 673
+[!"][\u000a] -> [!"\u000a] 674
+[ d][ec] -> [ dec] 675
+[L][ily] -> [Lily] 676
+[ an][y] -> [ any] 677
+[a][u] -> [au] 678
+[ ][D] -> [ D] 679
+[is][e] -> [ise] 680
+[ou][s] -> [ous] 681
+[a][ce] -> [ace] 682
+[ p][ic] -> [ pic] 683
+[au][se] -> [ause] 684
+[ m][ore] -> [ more] 685
+[f][ter] -> [fter] 686
+[ be][st] -> [ best] 687
+[ o][p] -> [ op] 688
+[ c][are] -> [ care] 689
+[q][u] -> [qu] 690
+[ bec][ame] -> [ became] 691
+[ p][o] -> [ po] 692
+[�][�] -> [�] 693
+[ L][ucy] -> [ Lucy] 694
+[ B][ob] -> [ Bob] 695
+[ out][side] -> [ outside] 696
+[ bec][ause] -> [ because] 697
+[way][s] -> [ways] 698
+[f][e] -> [fe] 699
+[ learn][ed] -> [ learned] 700
+[ ex][c] -> [ exc] 701
+[it][e] -> [ite] 702
+[ loo][k] -> [ look] 703
+[ h][ug] -> [ hug] 704
+[ wa][ter] -> [ water] 705
+[ al][ways] -> [ always] 706
+[ int][o] -> [ into] 707
+[ b][oth] -> [ both] 708
+[ u][n] -> [ un] 709
+[ ro][om] -> [ room] 710
+[ laug][hed] -> [ laughed] 711
+[id][ed] -> [ided] 712
+[ S][o] -> [ So] 713
+[ sh][ow] -> [ show] 714
+[ A][nd] -> [ And] 715
+[ g][re] -> [ gre] 716
+[ e][at] -> [ eat] 717
+[ h][o] -> [ ho] 718
+[ dec][ided] -> [ decided] 719
+[ ][v] -> [ v] 720
+[ur][p] -> [urp] 721
+[er][s] -> [ers] 722
+[ p][e] -> [ pe] 723
+[an][t] -> [ant] 724
+[u][dd] -> [udd] 725
+[ ][E] -> [ E] 726
+[n][n] -> [nn] 727
+[ M][om] -> [ Mom] 728
+[ j][ump] -> [ jump] 729
+[ l][ong] -> [ long] 730
+[ n][ice] -> [ nice] 731
+[ on][e] -> [ one] 732
+[ r][un] -> [ run] 733
+[Y][es] -> [Yes] 734
+[ exc][ited] -> [ excited] 735
+[ th][is] -> [ this] 736
+[ ][ke] -> [ ke] 737
+[ fa][st] -> [ fast] 738
+[T][om] -> [Tom] 739
+[ fe][el] -> [ feel] 740
+[ to][ld] -> [ told] 741
+[ d][ad] -> [ dad] 742
+[ s][k] -> [ sk] 743
+[The][y] -> [They] 744
+[ m][o] -> [ mo] 745
+[ a][m] -> [ am] 746
+[ in][side] -> [ inside] 747
+[ou][r] -> [our] 748
+[ t][r] -> [ tr] 749
+[le][w] -> [lew] 750
+[ s][l] -> [ sl] 751
+[ s][or] -> [ sor] 752
+[u][ll] -> [ull] 753
+[ ro][ck] -> [ rock] 754
+[ t][ake] -> [ take] 755
+[in][y] -> [iny] 756
+[urp][r] -> [urpr] 757
+[ pret][ty] -> [ pretty] 758
+[nn][a] -> [nna] 759
+[ g][ra] -> [ gra] 760
+[ e][ach] -> [ each] 761
+[ g][ave] -> [ gave] 762
+[ s][urpr] -> [ surpr] 763
+[in][k] -> [ink] 764
+[ mu][ch] -> [ much] 765
+[ h][ow] -> [ how] 766
+[W][h] -> [Wh] 767
+[im][al] -> [imal] 768
+[ st][r] -> [ str] 769
+[ an][imal] -> [ animal] 770
+[ th][an] -> [ than] 771
+[ to][w] -> [ tow] 772
+[ l][et] -> [ let] 773
+[r][o] -> [ro] 774
+[B][ut] -> [But] 775
+[ ne][ed] -> [ need] 776
+[ar][a] -> [ara] 777
+[v][en] -> [ven] 778
+[ o][ld] -> [ old] 779
+[ u][nder] -> [ under] 780
+[ sor][ry] -> [ sorry] 781
+[g][ed] -> [ged] 782
+[ ][C] -> [ C] 783
+[es][s] -> [ess] 784
+[?"][\u000a] -> [?"\u000a] 785
+[ ][or] -> [ or] 786
+[ c][le] -> [ cle] 787
+[ wal][ked] -> [ walked] 788
+[o][g] -> [og] 789
+[f][t] -> [ft] 790
+[ t][a] -> [ ta] 791
+[a][nd] -> [and] 792
+[ ha][nd] -> [ hand] 793
+[g][e] -> [ge] 794
+[is][ed] -> [ised] 795
+[f][f] -> [ff] 796
+[ur][t] -> [urt] 797
+[ k][ind] -> [ kind] 798
+[ f][ish] -> [ fish] 799
+[ t][e] -> [ te] 800
+[ cl][o] -> [ clo] 801
+[ur][n] -> [urn] 802
+[ H][is] -> [ His] 803
+[ wa][t] -> [ wat] 804
+[v][ing] -> [ving] 805
+[ h][ig] -> [ hig] 806
+[ A][my] -> [ Amy] 807
+[a][se] -> [ase] 808
+[ s][n] -> [ sn] 809
+[ animal][s] -> [ animals] 810
+[ happ][ened] -> [ happened] 811
+[ j][ust] -> [ just] 812
+[ u][s] -> [ us] 813
+[p][l] -> [pl] 814
+[ W][e] -> [ We] 815
+[he][re] -> [here] 816
+[ ][ide] -> [ ide] 817
+[ sk][y] -> [ sky] 818
+[c][hed] -> [ched] 819
+[ fl][ow] -> [ flow] 820
+[ t][ry] -> [ try] 821
+[ l][ist] -> [ list] 822
+[ ne][ar] -> [ near] 823
+[ f][ood] -> [ food] 824
+[r][om] -> [rom] 825
+[ ide][a] -> [ idea] 826
+[ ][en] -> [ en] 827
+[ did][n] -> [ didn] 828
+[in][e] -> [ine] 829
+[g][ry] -> [gry] 830
+[ b][et] -> [ bet] 831
+[ f][i] -> [ fi] 832
+[ab][le] -> [able] 833
+[ f][lew] -> [ flew] 834
+[ it][s] -> [ its] 835
+[e][x] -> [ex] 836
+[ sh][are] -> [ share] 837
+[ec][i] -> [eci] 838
+[ c][ake] -> [ cake] 839
+[Th][ank] -> [Thank] 840
+[re][am] -> [ream] 841
+[at][e] -> [ate] 842
+[ ][if] -> [ if] 843
+[ bet][ter] -> [ better] 844
+[ d][an] -> [ dan] 845
+[ care][ful] -> [ careful] 846
+[ he][ard] -> [ heard] 847
+[ sp][eci] -> [ speci] 848
+[ speci][al] -> [ special] 849
+[ st][or] -> [ stor] 850
+[p][ec] -> [pec] 851
+[ be][ar] -> [ bear] 852
+[l][f] -> [lf] 853
+[ T][h] -> [ Th] 854
+[ lot][s] -> [ lots] 855
+[ t][w] -> [ tw] 856
+[ w][ind] -> [ wind] 857
+[m][ore] -> [more] 858
+[b][er] -> [ber] 859
+[ any][more] -> [ anymore] 860
+[i][on] -> [ion] 861
+[ cle][an] -> [ clean] 862
+[ d][on] -> [ don] 863
+[ g][r] -> [ gr] 864
+[ f][o] -> [ fo] 865
+[udd][en] -> [udden] 866
+[ b][ug] -> [ bug] 867
+[ ne][ver] -> [ never] 868
+[ b][u] -> [ bu] 869
+[M][om] -> [Mom] 870
+[ t][al] -> [ tal] 871
+[ The][n] -> [ Then] 872
+[op][le] -> [ople] 873
+[ b][y] -> [ by] 874
+[ c][om] -> [ com] 875
+[ e][nd] -> [ end] 876
+[ f][ly] -> [ fly] 877
+[ h][ard] -> [ hard] 878
+[ f][ore] -> [ fore] 879
+[ m][ag] -> [ mag] 880
+[ A][nna] -> [ Anna] 881
+[ o][ver] -> [ over] 882
+[udden][ly] -> [uddenly] 883
+[r][m] -> [rm] 884
+[or][t] -> [ort] 885
+[ E][very] -> [ Every] 886
+[ e][ven] -> [ even] 887
+[ f][am] -> [ fam] 888
+[ t][urn] -> [ turn] 889
+[ad][y] -> [ady] 890
+[ a][fter] -> [ after] 891
+[ pe][ople] -> [ people] 892
+[ lo][ve] -> [ love] 893
+[u][ff] -> [uff] 894
+[ hig][h] -> [ high] 895
+[ co][l] -> [ col] 896
+[ sa][fe] -> [ safe] 897
+[ b][ad] -> [ bad] 898
+[ do][or] -> [ door] 899
+[ c][ome] -> [ come] 900
+[im][b] -> [imb] 901
+[ pr][oud] -> [ proud] 902
+[ sh][iny] -> [ shiny] 903
+[pec][ted] -> [pected] 904
+[ cl][imb] -> [ climb] 905
+[ h][urt] -> [ hurt] 906
+[b][b] -> [bb] 907
+[ g][round] -> [ ground] 908
+[a][k] -> [ak] 909
+[ pic][ked] -> [ picked] 910
+[A][s] -> [As] 911
+[ op][ened] -> [ opened] 912
+[ l][oud] -> [ loud] 913
+[ g][ive] -> [ give] 914
+[ g][l] -> [ gl] 915
+[ bl][ue] -> [ blue] 916
+[L][et] -> [Let] 917
+['][m] -> ['m] 918
+[ c][he] -> [ che] 919
+[ un][ex] -> [ unex] 920
+[ unex][pected] -> [ unexpected] 921
+[ surpr][ised] -> [ surprised] 922
+[.\u000a\u000a\u000a][\u000a] -> [.\u000a\u000a\u000a\u000a] 923
+[ than][ked] -> [ thanked] 924
+[ c][u] -> [ cu] 925
+[ wa][y] -> [ way] 926
+[il][d] -> [ild] 927
+[ W][hen] -> [ When] 928
+[um][my] -> [ummy] 929
+[ b][ook] -> [ book] 930
+[ard][en] -> [arden] 931
+[ g][arden] -> [ garden] 932
+[ ][K] -> [ K] 933
+[ e][ver] -> [ ever] 934
+[ F][rom] -> [ From] 935
+[ c][all] -> [ call] 936
+[ col][or] -> [ color] 937
+[ H][er] -> [ Her] 938
+[!][\u000a] -> [!\u000a] 939
+[oug][h] -> [ough] 940
+[ mag][ic] -> [ magic] 941
+[ ][P] -> [ P] 942
+[ f][ar] -> [ far] 943
+[ u][nt] -> [ unt] 944
+[ ][im] -> [ im] 945
+[ pl][ace] -> [ place] 946
+[ fam][ily] -> [ family] 947
+[k][ay] -> [kay] 948
+[ p][ar] -> [ par] 949
+[N][o] -> [No] 950
+[ st][ill] -> [ still] 951
+[ hug][ged] -> [ hugged] 952
+[t][ure] -> [ture] 953
+[oo][l] -> [ool] 954
+[ sm][ile] -> [ smile] 955
+[ag][e] -> [age] 956
+[ S][ara] -> [ Sara] 957
+[ of][f] -> [ off] 958
+[he][s] -> [hes] 959
+[ unt][il] -> [ until] 960
+[ I][n] -> [ In] 961
+[ m][a] -> [ ma] 962
+[ wal][k] -> [ walk] 963
+[i][p] -> [ip] 964
+[i][z] -> [iz] 965
+[ jump][ed] -> [ jumped] 966
+[itt][y] -> [itty] 967
+[ n][ow] -> [ now] 968
+[un][ny] -> [unny] 969
+[ k][id] -> [ kid] 970
+[ sh][ould] -> [ should] 971
+[ p][a] -> [ pa] 972
+[an][e] -> [ane] 973
+[ ][qu] -> [ qu] 974
+[uff][y] -> [uffy] 975
+[e][m] -> [em] 976
+[c][t] -> [ct] 977
+[ fore][st] -> [ forest] 978
+[ str][ong] -> [ strong] 979
+[d][y] -> [dy] 980
+[ st][o] -> [ sto] 981
+[ st][ick] -> [ stick] 982
+[ gre][at] -> [ great] 983
+[ a][pp] -> [ app] 984
+[ d][ra] -> [ dra] 985
+[ st][ay] -> [ stay] 986
+[ s][qu] -> [ squ] 987
+[a][ut] -> [aut] 988
+[ b][ra] -> [ bra] 989
+[ br][o] -> [ bro] 990
+[ t][ra] -> [ tra] 991
+[ bo][at] -> [ boat] 992
+[ help][ed] -> [ helped] 993
+[ ne][x] -> [ nex] 994
+[ nex][t] -> [ next] 995
+[ S][ally] -> [ Sally] 996
+[ be][aut] -> [ beaut] 997
+[ pic][ture] -> [ picture] 998
+[ happ][ily] -> [ happily] 999
+[i][es] -> [ies] 1000
+[le][s] -> [les] 1001
+[ ha][t] -> [ hat] 1002
+[le][ase] -> [lease] 1003
+[ j][o] -> [ jo] 1004
+[ list][en] -> [ listen] 1005
+[ stor][y] -> [ story] 1006
+[ show][ed] -> [ showed] 1007
+[n][ing] -> [ning] 1008
+[l][uffy] -> [luffy] 1009
+[ fr][og] -> [ frog] 1010
+[ kid][s] -> [ kids] 1011
+[i][ful] -> [iful] 1012
+[ beaut][iful] -> [ beautiful] 1013
+[t][h] -> [th] 1014
+[ call][ed] -> [ called] 1015
+[ clo][s] -> [ clos] 1016
+[ op][en] -> [ open] 1017
+[ wh][ile] -> [ while] 1018
+[N][ow] -> [Now] 1019
+[ m][et] -> [ met] 1020
+[p][t] -> [pt] 1021
+[o][on] -> [oon] 1022
+[ m][or] -> [ mor] 1023
+[ tow][n] -> [ town] 1024
+[C][an] -> [Can] 1025
+[ so][ft] -> [ soft] 1026
+[ sto][pped] -> [ stopped] 1027
+[ re][m] -> [ rem] 1028
+[ im][p] -> [ imp] 1029
+[ be][ing] -> [ being] 1030
+[I][t] -> [It] 1031
+[ every][one] -> [ everyone] 1032
+[re][l] -> [rel] 1033
+[H][e] -> [He] 1034
+[g][er] -> [ger] 1035
+[ y][ummy] -> [ yummy] 1036
+[ c][a] -> [ ca] 1037
+[b][it] -> [bit] 1038
+[ r][ain] -> [ rain] 1039
+[ a][d] -> [ ad] 1040
+[W][hen] -> [When] 1041
+[ wat][ch] -> [ watch] 1042
+[b][y] -> [by] 1043
+[ab][bit] -> [abbit] 1044
+[ar][y] -> [ary] 1045
+[ F][luffy] -> [ Fluffy] 1046
+[ an][gry] -> [ angry] 1047
+[ K][itty] -> [ Kitty] 1048
+[ could][n] -> [ couldn] 1049
+[ do][ll] -> [ doll] 1050
+[ L][et] -> [ Let] 1051
+[ m][ouse] -> [ mouse] 1052
+[ r][abbit] -> [ rabbit] 1053
+[re][e] -> [ree] 1054
+[v][ent] -> [vent] 1055
+[re][ss] -> [ress] 1056
+[ tr][uck] -> [ truck] 1057
+[ d][e] -> [ de] 1058
+[dd][ed] -> [dded] 1059
+[is][hed] -> [ished] 1060
+[b][e] -> [be] 1061
+[ lo][st] -> [ lost] 1062
+[ w][o] -> [ wo] 1063
+[ wa][rm] -> [ warm] 1064
+[ at][e] -> [ ate] 1065
+[ le][ave] -> [ leave] 1066
+[ bra][ve] -> [ brave] 1067
+[ sl][ide] -> [ slide] 1068
+[f][ore] -> [fore] 1069
+[is][s] -> [iss] 1070
+[ flow][ers] -> [ flowers] 1071
+[ g][ame] -> [ game] 1072
+[ fa][ce] -> [ face] 1073
+[ W][h] -> [ Wh] 1074
+[ c][ook] -> [ cook] 1075
+[ f][ell] -> [ fell] 1076
+[o][ck] -> [ock] 1077
+[ ke][ep] -> [ keep] 1078
+[ow][l] -> [owl] 1079
+[ p][us] -> [ pus] 1080
+[ tw][o] -> [ two] 1081
+[ ][R] -> [ R] 1082
+[ill][y] -> [illy] 1083
+[ c][ry] -> [ cry] 1084
+[ b][unny] -> [ bunny] 1085
+[ gre][en] -> [ green] 1086
+[ so][on] -> [ soon] 1087
+[ b][ed] -> [ bed] 1088
+[Th][at] -> [That] 1089
+[ w][here] -> [ where] 1090
+[se][lf] -> [self] 1091
+[s][o] -> [so] 1092
+[ no][dded] -> [ nodded] 1093
+[ sa][t] -> [ sat] 1094
+[ no][ise] -> [ noise] 1095
+[ al][so] -> [ also] 1096
+[ir][ed] -> [ired] 1097
+[g][an] -> [gan] 1098
+[ fi][x] -> [ fix] 1099
+[ ha][ving] -> [ having] 1100
+[�][�] -> [”] 1101
+[d][ay] -> [day] 1102
+[ ho][le] -> [ hole] 1103
+[ be][fore] -> [ before] 1104
+[H][i] -> [Hi] 1105
+[ ke][pt] -> [ kept] 1106
+[�][�] -> [“] 1107
+[ p][ain] -> [ pain] 1108
+[Wh][at] -> [What] 1109
+[e][ar] -> [ear] 1110
+[ u][se] -> [ use] 1111
+[ cat][ch] -> [ catch] 1112
+[ y][ell] -> [ yell] 1113
+[b][le] -> [ble] 1114
+[ he][ar] -> [ hear] 1115
+[a][z] -> [az] 1116
+[L][ook] -> [Look] 1117
+[B][en] -> [Ben] 1118
+[ f][in] -> [ fin] 1119
+[ hand][s] -> [ hands] 1120
+[The][n] -> [Then] 1121
+[ir][rel] -> [irrel] 1122
+[ ex][pl] -> [ expl] 1123
+[ir][st] -> [irst] 1124
+[ mom][my] -> [ mommy] 1125
+[ th][r] -> [ thr] 1126
+[ c][ra] -> [ cra] 1127
+[ us][ed] -> [ used] 1128
+[ ][Now] -> [ Now] 1129
+[ fun][ny] -> [ funny] 1130
+[u][ch] -> [uch] 1131
+[ squ][irrel] -> [ squirrel] 1132
+[ s][ing] -> [ sing] 1133
+[ t][ired] -> [ tired] 1134
+[ e][y] -> [ ey] 1135
+[ st][ore] -> [ store] 1136
+[ go][ing] -> [ going] 1137
+[o][y] -> [oy] 1138
+[ wa][it] -> [ wait] 1139
+[ bird][s] -> [ birds] 1140
+[ loo][king] -> [ looking] 1141
+[ b][re] -> [ bre] 1142
+[ay][be] -> [aybe] 1143
+[e][et] -> [eet] 1144
+[t][hing] -> [thing] 1145
+[ k][it] -> [ kit] 1146
+[ug][ht] -> [ught] 1147
+[ fa][v] -> [ fav] 1148
+[ me][an] -> [ mean] 1149
+[l][ed] -> [led] 1150
+[an][ge] -> [ange] 1151
+[ sun][ny] -> [ sunny] 1152
+[le][ep] -> [leep] 1153
+[ par][ty] -> [ party] 1154
+[ C][an] -> [ Can] 1155
+[ d][if] -> [ dif] 1156
+[ p][ull] -> [ pull] 1157
+[ ][our] -> [ our] 1158
+[ po][nd] -> [ pond] 1159
+[a][ir] -> [air] 1160
+[ ][ice] -> [ ice] 1161
+[ w][r] -> [ wr] 1162
+[ t][ri] -> [ tri] 1163
+[ fl][o] -> [ flo] 1164
+[ b][us] -> [ bus] 1165
+[em][ber] -> [ember] 1166
+[ kit][c] -> [ kitc] 1167
+[ kitc][hen] -> [ kitchen] 1168
+[ th][ink] -> [ think] 1169
+[ ha][s] -> [ has] 1170
+[ sa][nd] -> [ sand] 1171
+[ wor][k] -> [ work] 1172
+[o][h] -> [oh] 1173
+[ D][o] -> [ Do] 1174
+[ he][ad] -> [ head] 1175
+[ wor][ked] -> [ worked] 1176
+[ d][r] -> [ dr] 1177
+[ m][ess] -> [ mess] 1178
+[a][c] -> [ac] 1179
+[u][it] -> [uit] 1180
+[W][e] -> [We] 1181
+[t][ing] -> [ting] 1182
+[or][n] -> [orn] 1183
+[ ey][es] -> [ eyes] 1184
+[ other][s] -> [ others] 1185
+[ ][z] -> [ z] 1186
+[n][g] -> [ng] 1187
+[ mor][al] -> [ moral] 1188
+[at][h] -> [ath] 1189
+[ fav][or] -> [ favor] 1190
+[ re][al] -> [ real] 1191
+[ favor][ite] -> [ favorite] 1192
+[ ][“] -> [ “] 1193
+[oh][n] -> [ohn] 1194
+[ be][h] -> [ beh] 1195
+[ sh][ared] -> [ shared] 1196
+[ o][kay] -> [ okay] 1197
+[i][ous] -> [ious] 1198
+[re][w] -> [rew] 1199
+[ll][ow] -> [llow] 1200
+[ s][ound] -> [ sound] 1201
+[ tal][k] -> [ talk] 1202
+[j][oy] -> [joy] 1203
+[z][y] -> [zy] 1204
+[ as][k] -> [ ask] 1205
+[ bl][ock] -> [ block] 1206
+[ p][ie] -> [ pie] 1207
+[m][a] -> [ma] 1208
+[ m][on] -> [ mon] 1209
+[H][ell] -> [Hell] 1210
+[Hell][o] -> [Hello] 1211
+[ y][ard] -> [ yard] 1212
+[ rem][ember] -> [ remember] 1213
+[ cu][ri] -> [ curi] 1214
+[ c][on] -> [ con] 1215
+[ ad][vent] -> [ advent] 1216
+[ co][ld] -> [ cold] 1217
+[ v][o] -> [ vo] 1218
+[ ][G] -> [ G] 1219
+[ h][ill] -> [ hill] 1220
+[im][es] -> [imes] 1221
+[ll][y] -> [lly] 1222
+[ r][ight] -> [ right] 1223
+[ en][joy] -> [ enjoy] 1224
+[ curi][ous] -> [ curious] 1225
+[ re][st] -> [ rest] 1226
+[ mo][ve] -> [ move] 1227
+[ imp][ort] -> [ import] 1228
+[ c][ut] -> [ cut] 1229
+[ ][own] -> [ own] 1230
+[ d][ir] -> [ dir] 1231
+[A][t] -> [At] 1232
+[ h][op] -> [ hop] 1233
+[ d][is] -> [ dis] 1234
+[ to][p] -> [ top] 1235
+[ sw][eet] -> [ sweet] 1236
+[re][ed] -> [reed] 1237
+[ fo][llow] -> [ follow] 1238
+[ flow][er] -> [ flower] 1239
+[ l][ady] -> [ lady] 1240
+[ ][ri] -> [ ri] 1241
+[ br][ight] -> [ bright] 1242
+[ f][irst] -> [ first] 1243
+[ ma][king] -> [ making] 1244
+[k][en] -> [ken] 1245
+[D][on] -> [Don] 1246
+[ sh][o] -> [ sho] 1247
+[ t][all] -> [ tall] 1248
+[ dra][w] -> [ draw] 1249
+[ J][ack] -> [ Jack] 1250
+[ import][ant] -> [ important] 1251
+[ wat][ched] -> [ watched] 1252
+[ou][nt] -> [ount] 1253
+[A][fter] -> [After] 1254
+[ ta][il] -> [ tail] 1255
+[ b][ag] -> [ bag] 1256
+[ cl][a] -> [ cla] 1257
+[st][er] -> [ster] 1258
+[ r][ace] -> [ race] 1259
+[ d][uck] -> [ duck] 1260
+[ be][gan] -> [ began] 1261
+[ th][ing] -> [ thing] 1262
+[ be][l] -> [ bel] 1263
+[i][ed] -> [ied] 1264
+[ p][ick] -> [ pick] 1265
+[ h][id] -> [ hid] 1266
+[ s][leep] -> [ sleep] 1267
+[W][ow] -> [Wow] 1268
+[fe][re] -> [fere] 1269
+[ n][ight] -> [ night] 1270
+[ for][g] -> [ forg] 1271
+[ gra][ss] -> [ grass] 1272
+[ ha][ir] -> [ hair] 1273
+[ flo][or] -> [ floor] 1274
+[ dif][fere] -> [ differe] 1275
+[ec][t] -> [ect] 1276
+[ d][ark] -> [ dark] 1277
+[ ag][reed] -> [ agreed] 1278
+[ st][op] -> [ stop] 1279
+[ pr][in] -> [ prin] 1280
+[ t][able] -> [ table] 1281
+[ he][re] -> [ here] 1282
+[ leave][s] -> [ leaves] 1283
+[ h][un] -> [ hun] 1284
+[ h][ot] -> [ hot] 1285
+[ vo][ice] -> [ voice] 1286
+[ar][ing] -> [aring] 1287
+[ ta][st] -> [ tast] 1288
+[ re][ad] -> [ read] 1289
+[ sh][out] -> [ shout] 1290
+[ig][n] -> [ign] 1291
+[ Th][is] -> [ This] 1292
+[q][ue] -> [que] 1293
+[ s][ong] -> [ song] 1294
+[ sw][ing] -> [ swing] 1295
+[ d][ress] -> [ dress] 1296
+[ need][ed] -> [ needed] 1297
+[ wor][ry] -> [ worry] 1298
+[ r][u] -> [ ru] 1299
+[ wal][king] -> [ walking] 1300
+[ tre][es] -> [ trees] 1301
+[ yell][ow] -> [ yellow] 1302
+[ p][ap] -> [ pap] 1303
+[Wh][y] -> [Why] 1304
+[ differe][nt] -> [ different] 1305
+[ t][ell] -> [ tell] 1306
+[M][ax] -> [Max] 1307
+[c][o] -> [co] 1308
+[ d][el] -> [ del] 1309
+[ F][in] -> [ Fin] 1310
+[ clos][er] -> [ closer] 1311
+[ advent][ure] -> [ adventure] 1312
+[ p][lease] -> [ please] 1313
+[S][uddenly] -> [Suddenly] 1314
+[ color][s] -> [ colors] 1315
+[ do][es] -> [ does] 1316
+[ surpr][ise] -> [ surprise] 1317
+[ car][s] -> [ cars] 1318
+[�][�] -> [’] 1319
+[ li][on] -> [ lion] 1320
+[ turn][ed] -> [ turned] 1321
+[ hun][gry] -> [ hungry] 1322
+[ D][ad] -> [ Dad] 1323
+[ laug][h] -> [ laugh] 1324
+[is][y] -> [isy] 1325
+[o][om] -> [oom] 1326
+[ pie][ce] -> [ piece] 1327
+[ M][r] -> [ Mr] 1328
+[a][ched] -> [ached] 1329
+[ block][s] -> [ blocks] 1330
+[ far][m] -> [ farm] 1331
+[ w][et] -> [ wet] 1332
+[ S][uddenly] -> [ Suddenly] 1333
+[S][am] -> [Sam] 1334
+[i][ent] -> [ient] 1335
+[il][a] -> [ila] 1336
+[by][e] -> [bye] 1337
+[pp][y] -> [ppy] 1338
+[ c][ried] -> [ cried] 1339
+[ friend][ly] -> [ friendly] 1340
+[ an][other] -> [ another] 1341
+[ tra][in] -> [ train] 1342
+[A][nna] -> [Anna] 1343
+[b][o] -> [bo] 1344
+[ pr][om] -> [ prom] 1345
+[S][ue] -> [Sue] 1346
+[ Tim][my] -> [ Timmy] 1347
+[ J][ane] -> [ Jane] 1348
+[er][ed] -> [ered] 1349
+[ f][ull] -> [ full] 1350
+[ dan][ce] -> [ dance] 1351
+[ pret][end] -> [ pretend] 1352
+[ bro][ken] -> [ broken] 1353
+[ to][uch] -> [ touch] 1354
+[ w][ood] -> [ wood] 1355
+[ climb][ed] -> [ climbed] 1356
+[ beh][ind] -> [ behind] 1357
+[a][f] -> [af] 1358
+[ dan][c] -> [ danc] 1359
+[c][ked] -> [cked] 1360
+[ st][e] -> [ ste] 1361
+[S][o] -> [So] 1362
+[ g][one] -> [ gone] 1363
+[w][here] -> [where] 1364
+[bb][ed] -> [bbed] 1365
+[s][h] -> [sh] 1366
+[ app][le] -> [ apple] 1367
+[ am][az] -> [ amaz] 1368
+[ Th][at] -> [ That] 1369
+[ feel][ing] -> [ feeling] 1370
+[ run][ning] -> [ running] 1371
+[ fa][ir] -> [ fair] 1372
+[S][he] -> [She] 1373
+[ but][ter] -> [ butter] 1374
+[ A][s] -> [ As] 1375
+[ pap][er] -> [ paper] 1376
+[ good][bye] -> [ goodbye] 1377
+[ help][ing] -> [ helping] 1378
+[at][er] -> [ater] 1379
+[a][v] -> [av] 1380
+[ p][er] -> [ per] 1381
+[ sm][ell] -> [ smell] 1382
+[ re][ached] -> [ reached] 1383
+[ c][r] -> [ cr] 1384
+[ re][ady] -> [ ready] 1385
+[ on][ly] -> [ only] 1386
+[i][ke] -> [ike] 1387
+[ sw][im] -> [ swim] 1388
+[ c][ream] -> [ cream] 1389
+[ a][nt] -> [ ant] 1390
+[ list][ened] -> [ listened] 1391
+[ ][O] -> [ O] 1392
+[ ro][ll] -> [ roll] 1393
+[ ho][ld] -> [ hold] 1394
+[ic][ed] -> [iced] 1395
+[ab][y] -> [aby] 1396
+[S][ara] -> [Sara] 1397
+[ a][c] -> [ ac] 1398
+[ pus][hed] -> [ pushed] 1399
+[r][ed] -> [red] 1400
+[ wa][ll] -> [ wall] 1401
+[ sl][ow] -> [ slow] 1402
+[ re][pl] -> [ repl] 1403
+[ Bob][o] -> [ Bobo] 1404
+[ clo][se] -> [ close] 1405
+[as][h] -> [ash] 1406
+[ f][ight] -> [ fight] 1407
+[ mu][st] -> [ must] 1408
+[ s][it] -> [ sit] 1409
+[ A][ll] -> [ All] 1410
+[ c][ool] -> [ cool] 1411
+[ wa][g] -> [ wag] 1412
+[ gl][ad] -> [ glad] 1413
+[ fi][re] -> [ fire] 1414
+[ fr][uit] -> [ fruit] 1415
+[ l][ight] -> [ light] 1416
+[ l][ess] -> [ less] 1417
+[ t][iny] -> [ tiny] 1418
+[ pl][an] -> [ plan] 1419
+[ ][owl] -> [ owl] 1420
+[ie][ld] -> [ield] 1421
+[ke][y] -> [key] 1422
+[ d][one] -> [ done] 1423
+[ot][t] -> [ott] 1424
+[ wo][nder] -> [ wonder] 1425
+[p][e] -> [pe] 1426
+[ thr][ough] -> [ through] 1427
+[ try][ing] -> [ trying] 1428
+[ re][ach] -> [ reach] 1429
+[ wind][ow] -> [ window] 1430
+[ mom][ent] -> [ moment] 1431
+[ d][ri] -> [ dri] 1432
+[ w][ise] -> [ wise] 1433
+[ se][es] -> [ sees] 1434
+[ b][ar] -> [ bar] 1435
+[ bu][ild] -> [ build] 1436
+[at][her] -> [ather] 1437
+[ be][en] -> [ been] 1438
+[ d][in] -> [ din] 1439
+[I][n] -> [In] 1440
+[ a][r] -> [ ar] 1441
+[ st][uck] -> [ stuck] 1442
+[ expl][ore] -> [ explore] 1443
+[ d][ream] -> [ dream] 1444
+[ look][s] -> [ looks] 1445
+[ Mom][my] -> [ Mommy] 1446
+[ h][ide] -> [ hide] 1447
+[ ne][st] -> [ nest] 1448
+[ b][aby] -> [ baby] 1449
+[ w][ished] -> [ wished] 1450
+[ cl][oud] -> [ cloud] 1451
+[ th][ank] -> [ thank] 1452
+[am][es] -> [ames] 1453
+[ Every][one] -> [ Everyone] 1454
+[ sc][ary] -> [ scary] 1455
+[ b][it] -> [ bit] 1456
+[ jo][in] -> [ join] 1457
+[ bu][y] -> [ buy] 1458
+[ shout][ed] -> [ shouted] 1459
+[ f][all] -> [ fall] 1460
+[ do][ing] -> [ doing] 1461
+[ tre][at] -> [ treat] 1462
+[ p][en] -> [ pen] 1463
+["][O] -> ["O] 1464
+[ se][en] -> [ seen] 1465
+[av][y] -> [avy] 1466
+[ com][ing] -> [ coming] 1467
+["][I] -> ["I] 1468
+[one][y] -> [oney] 1469
+[and][y] -> [andy] 1470
+[ br][an] -> [ bran] 1471
+[ b][lew] -> [ blew] 1472
+[ per][f] -> [ perf] 1473
+[a][isy] -> [aisy] 1474
+[nd][ma] -> [ndma] 1475
+[M][ia] -> [Mia] 1476
+[ a][ir] -> [ air] 1477
+[ sw][am] -> [ swam] 1478
+[p][h] -> [ph] 1479
+[ repl][ied] -> [ replied] 1480
+[ he][ld] -> [ held] 1481
+[ le][ft] -> [ left] 1482
+[ under][st] -> [ underst] 1483
+[as][k] -> [ask] 1484
+[ book][s] -> [ books] 1485
+[!\u000a][\u000a] -> [!\u000a\u000a] 1486
+[ w][in] -> [ win] 1487
+[or][m] -> [orm] 1488
+[ butter][f] -> [ butterf] 1489
+[ cu][p] -> [ cup] 1490
+[ qu][ick] -> [ quick] 1491
+[ f][ill] -> [ fill] 1492
+[el][y] -> [ely] 1493
+[ sn][ow] -> [ snow] 1494
+[ big][ger] -> [ bigger] 1495
+[ ca][st] -> [ cast] 1496
+[ dir][ty] -> [ dirty] 1497
+[ ch][ild] -> [ child] 1498
+[ gra][bbed] -> [ grabbed] 1499
+[ pull][ed] -> [ pulled] 1500
+[iz][ed] -> [ized] 1501
+[ la][nd] -> [ land] 1502
+[ b][ott] -> [ bott] 1503
+[ ho][pped] -> [ hopped] 1504
+[ m][ight] -> [ might] 1505
+[ m][at] -> [ mat] 1506
+[ou][p] -> [oup] 1507
+[ color][ful] -> [ colorful] 1508
+[ somet][imes] -> [ sometimes] 1509
+[ wh][y] -> [ why] 1510
+[d][er] -> [der] 1511
+[ bro][ke] -> [ broke] 1512
+[ turn][s] -> [ turns] 1513
+[ nam][e] -> [ name] 1514
+[ d][ro] -> [ dro] 1515
+[ c][ount] -> [ count] 1516
+[u][p] -> [up] 1517
+[uck][y] -> [ucky] 1518
+[ remember][ed] -> [ remembered] 1519
+[ p][ink] -> [ pink] 1520
+[ ch][air] -> [ chair] 1521
+[ j][ob] -> [ job] 1522
+[ sp][l] -> [ spl] 1523
+[ s][ure] -> [ sure] 1524
+[ cla][pped] -> [ clapped] 1525
+[ m][out] -> [ mout] 1526
+[ mout][h] -> [ mouth] 1527
+[ stay][ed] -> [ stayed] 1528
+[ pain][t] -> [ paint] 1529
+[at][ion] -> [ation] 1530
+['][re] -> ['re] 1531
+[ic][y] -> [icy] 1532
+[ th][ree] -> [ three] 1533
+[ g][if] -> [ gif] 1534
+[ The][re] -> [ There] 1535
+[ A][fter] -> [ After] 1536
+[ p][ot] -> [ pot] 1537
+[ g][ames] -> [ games] 1538
+[ less][on] -> [ lesson] 1539
+[ro][om] -> [room] 1540
+[ any][thing] -> [ anything] 1541
+[ s][et] -> [ set] 1542
+[ wa][ved] -> [ waved] 1543
+[ wood][s] -> [ woods] 1544
+[ow][er] -> [ower] 1545
+[ con][t] -> [ cont] 1546
+[e][e] -> [ee] 1547
+[ picture][s] -> [ pictures] 1548
+[ al][one] -> [ alone] 1549
+[ enjoy][ed] -> [ enjoyed] 1550
+[ gr][ow] -> [ grow] 1551
+[udd][y] -> [uddy] 1552
+[ ball][oon] -> [ balloon] 1553
+[ not][iced] -> [ noticed] 1554
+[ wh][ite] -> [ white] 1555
+[ wa][ited] -> [ waited] 1556
+[i][x] -> [ix] 1557
+[ar][t] -> [art] 1558
+[t][on] -> [ton] 1559
+[ sp][ot] -> [ spot] 1560
+[ t][ight] -> [ tight] 1561
+[Th][is] -> [This] 1562
+[ he][avy] -> [ heavy] 1563
+[ se][a] -> [ sea] 1564
+[ butterf][ly] -> [ butterfly] 1565
+[ g][ent] -> [ gent] 1566
+[am][p] -> [amp] 1567
+[ th][rew] -> [ threw] 1568
+[ cook][ies] -> [ cookies] 1569
+[ br][other] -> [ brother] 1570
+[H][er] -> [Her] 1571
+[ be][e] -> [ bee] 1572
+[ m][iss] -> [ miss] 1573
+[S][pot] -> [Spot] 1574
+[ de][ep] -> [ deep] 1575
+[ follow][ed] -> [ followed] 1576
+["][Look] -> ["Look] 1577
+[d][s] -> [ds] 1578
+[ like][s] -> [ likes] 1579
+[ quick][ly] -> [ quickly] 1580
+[o][lly] -> [olly] 1581
+[ j][u] -> [ ju] 1582
+[B][ob] -> [Bob] 1583
+[ cl][ot] -> [ clot] 1584
+[ every][where] -> [ everywhere] 1585
+[ clot][hes] -> [ clothes] 1586
+[ pl][ant] -> [ plant] 1587
+[ap][e] -> [ape] 1588
+[in][s] -> [ins] 1589
+[ wor][ld] -> [ world] 1590
+[ m][ar] -> [ mar] 1591
+[is][ter] -> [ister] 1592
+[ le][af] -> [ leaf] 1593
+[a][ught] -> [aught] 1594
+[as][ure] -> [asure] 1595
+[ y][ear] -> [ year] 1596
+[ p][u] -> [ pu] 1597
+[d][e] -> [de] 1598
+[ p][at] -> [ pat] 1599
+[ro][ss] -> [ross] 1600
+[ cast][le] -> [ castle] 1601
+[L][ucy] -> [Lucy] 1602
+[ri][es] -> [ries] 1603
+[ wr][ong] -> [ wrong] 1604
+[ we][ar] -> [ wear] 1605
+[ D][aisy] -> [ Daisy] 1606
+[ r][ound] -> [ round] 1607
+[ J][ohn] -> [ John] 1608
+[are][nt] -> [arent] 1609
+[m][an] -> [man] 1610
+[ m][um] -> [ mum] 1611
+[l][c] -> [lc] 1612
+[n][er] -> [ner] 1613
+[ n][ap] -> [ nap] 1614
+[ B][uddy] -> [ Buddy] 1615
+[ we][ll] -> [ well] 1616
+[le][ss] -> [less] 1617
+[z][e] -> [ze] 1618
+[ tow][er] -> [ tower] 1619
+[ p][arent] -> [ parent] 1620
+[ make][s] -> [ makes] 1621
+[ qu][i] -> [ qui] 1622
+[ c][re] -> [ cre] 1623
+[c][le] -> [cle] 1624
+[ qui][et] -> [ quiet] 1625
+[u][ed] -> [ued] 1626
+[ br][ought] -> [ brought] 1627
+[an][g] -> [ang] 1628
+[ him][self] -> [ himself] 1629
+[o][s] -> [os] 1630
+[o][e] -> [oe] 1631
+[ ][ve] -> [ ve] 1632
+[ w][on] -> [ won] 1633
+[ f][ield] -> [ field] 1634
+[O][kay] -> [Okay] 1635
+[ sn][ack] -> [ snack] 1636
+[ m][ix] -> [ mix] 1637
+[ danc][ed] -> [ danced] 1638
+[”][\u000a] -> [”\u000a] 1639
+[ want][s] -> [ wants] 1640
+[ ke][y] -> [ key] 1641
+[ a][rm] -> [ arm] 1642
+[ bre][ak] -> [ break] 1643
+[ L][ila] -> [ Lila] 1644
+[ s][ign] -> [ sign] 1645
+[ fast][er] -> [ faster] 1646
+[ dra][g] -> [ drag] 1647
+[ r][ide] -> [ ride] 1648
+[ forg][ot] -> [ forgot] 1649
+[th][y] -> [thy] 1650
+[ mu][s] -> [ mus] 1651
+[D][o] -> [Do] 1652
+[ou][n] -> [oun] 1653
+[ Wh][at] -> [ What] 1654
+[ tal][ked] -> [ talked] 1655
+[ull][y] -> [ully] 1656
+[ del][ic] -> [ delic] 1657
+[ sh][aring] -> [ sharing] 1658
+[ h][it] -> [ hit] 1659
+[r][ow] -> [row] 1660
+[ s][ister] -> [ sister] 1661
+[ gif][t] -> [ gift] 1662
+[ w][ish] -> [ wish] 1663
+[ but][ton] -> [ button] 1664
+[g][g] -> [gg] 1665
+[ce][ss] -> [cess] 1666
+[le][ph] -> [leph] 1667
+[f][ully] -> [fully] 1668
+[ ri][ver] -> [ river] 1669
+[ b][ike] -> [ bike] 1670
+[r][ot] -> [rot] 1671
+[ fin][ished] -> [ finished] 1672
+[ k][ing] -> [ king] 1673
+[ com][p] -> [ comp] 1674
+[ r][a] -> [ ra] 1675
+[ d][ry] -> [ dry] 1676
+[ po][l] -> [ pol] 1677
+[ be][ach] -> [ beach] 1678
+[ sh][in] -> [ shin] 1679
+[en][ce] -> [ence] 1680
+[ bott][le] -> [ bottle] 1681
+[ le][g] -> [ leg] 1682
+[c][y] -> [cy] 1683
+[ drag][on] -> [ dragon] 1684
+[ard][s] -> [ards] 1685
+[ dan][ger] -> [ danger] 1686
+[ bran][ch] -> [ branch] 1687
+[ din][ner] -> [ dinner] 1688
+[ re][l] -> [ rel] 1689
+[ v][is] -> [ vis] 1690
+[ T][o] -> [ To] 1691
+[pp][er] -> [pper] 1692
+[an][ce] -> [ance] 1693
+[ f][ur] -> [ fur] 1694
+[ underst][and] -> [ understand] 1695
+[ mon][key] -> [ monkey] 1696
+[J][ohn] -> [John] 1697
+[ e][m] -> [ em] 1698
+[itt][en] -> [itten] 1699
+[ re][ally] -> [ really] 1700
+[F][rom] -> [From] 1701
+[ In][side] -> [ Inside] 1702
+[ b][or] -> [ bor] 1703
+[ mon][ster] -> [ monster] 1704
+[ve][s] -> [ves] 1705
+[ fair][y] -> [ fairy] 1706
+[us][h] -> [ush] 1707
+[ sp][r] -> [ spr] 1708
+[ fo][x] -> [ fox] 1709
+[ A][t] -> [ At] 1710
+[ g][i] -> [ gi] 1711
+[ g][u] -> [ gu] 1712
+[ bl][ack] -> [ black] 1713
+[ cont][in] -> [ contin] 1714
+[im][i] -> [imi] 1715
+[ some][one] -> [ someone] 1716
+[re][n] -> [ren] 1717
+[ sn][ake] -> [ snake] 1718
+[ to][day] -> [ today] 1719
+[ fill][ed] -> [ filled] 1720
+[ sm][art] -> [ smart] 1721
+[ rock][s] -> [ rocks] 1722
+[ f][an] -> [ fan] 1723
+[A][my] -> [Amy] 1724
+[ed][dy] -> [eddy] 1725
+[ po][in] -> [ poin] 1726
+[ w][he] -> [ whe] 1727
+[ c][ow] -> [ cow] 1728
+[ p][ig] -> [ pig] 1729
+[ at][t] -> [ att] 1730
+[H][is] -> [His] 1731
+[ct][or] -> [ctor] 1732
+[ eat][ing] -> [ eating] 1733
+[itt][ing] -> [itting] 1734
+[ care][fully] -> [ carefully] 1735
+[ we][lc] -> [ welc] 1736
+[ s][ide] -> [ side] 1737
+[ parent][s] -> [ parents] 1738
+[ b][owl] -> [ bowl] 1739
+[Wh][ile] -> [While] 1740
+[J][ust] -> [Just] 1741
+[ mus][ic] -> [ music] 1742
+[ piece][s] -> [ pieces] 1743
+[ e][l] -> [ el] 1744
+[ p][et] -> [ pet] 1745
+[ every][thing] -> [ everything] 1746
+[ y][es] -> [ yes] 1747
+[ sa][ng] -> [ sang] 1748
+[ wor][ried] -> [ worried] 1749
+[ b][ite] -> [ bite] 1750
+[ prom][ised] -> [ promised] 1751
+[ s][oup] -> [ soup] 1752
+[e][ad] -> [ead] 1753
+[ f][ree] -> [ free] 1754
+[ B][illy] -> [ Billy] 1755
+[ vis][it] -> [ visit] 1756
+[ br][own] -> [ brown] 1757
+[t][s] -> [ts] 1758
+[at][ed] -> [ated] 1759
+[ s][illy] -> [ silly] 1760
+[ve][l] -> [vel] 1761
+[ contin][ued] -> [ continued] 1762
+[se][s] -> [ses] 1763
+[O][h] -> [Oh] 1764
+[ M][aybe] -> [ Maybe] 1765
+[ let][ter] -> [ letter] 1766
+[z][z] -> [zz] 1767
+[ p][udd] -> [ pudd] 1768
+[ sh][op] -> [ shop] 1769
+[ el][se] -> [ else] 1770
+[ tal][king] -> [ talking] 1771
+[ re][s] -> [ res] 1772
+[st][ead] -> [stead] 1773
+[ ma][il] -> [ mail] 1774
+[ happ][en] -> [ happen] 1775
+[ So][on] -> [ Soon] 1776
+[ ro][ad] -> [ road] 1777
+[a][st] -> [ast] 1778
+[ child][ren] -> [ children] 1779
+[ j][ar] -> [ jar] 1780
+[ smile][s] -> [ smiles] 1781
+[ m][other] -> [ mother] 1782
+[’][s] -> [’s] 1783
+[ e][gg] -> [ egg] 1784
+[F][in] -> [Fin] 1785
+[ ][que] -> [ que] 1786
+[ thr][ow] -> [ throw] 1787
+[ ][Z] -> [ Z] 1788
+[ b][oun] -> [ boun] 1789
+[ en][ough] -> [ enough] 1790
+[ fly][ing] -> [ flying] 1791
+[ cra][b] -> [ crab] 1792
+[ real][ized] -> [ realized] 1793
+[ sa][il] -> [ sail] 1794
+[ shin][ing] -> [ shining] 1795
+[ laug][hing] -> [ laughing] 1796
+[ b][ath] -> [ bath] 1797
+[ wag][ged] -> [ wagged] 1798
+[ell][a] -> [ella] 1799
+[ perf][ect] -> [ perfect] 1800
+[g][ly] -> [gly] 1801
+[ pa][w] -> [ paw] 1802
+[ s][itting] -> [ sitting] 1803
+[ str][ange] -> [ strange] 1804
+[ dr][ink] -> [ drink] 1805
+[ amaz][ing] -> [ amazing] 1806
+[ M][imi] -> [ Mimi] 1807
+[or][d] -> [ord] 1808
+[ b][uck] -> [ buck] 1809
+[ e][ar] -> [ ear] 1810
+[un][ch] -> [unch] 1811
+[ mu][d] -> [ mud] 1812
+[ se][c] -> [ sec] 1813
+[ clos][ed] -> [ closed] 1814
+[ E][m] -> [ Em] 1815
+[ mo][ved] -> [ moved] 1816
+[ sm][o] -> [ smo] 1817
+[ with][out] -> [ without] 1818
+[ danger][ous] -> [ dangerous] 1819
+[ ro][pe] -> [ rope] 1820
+[ wor][ds] -> [ words] 1821
+[ own][er] -> [ owner] 1822
+[ Sara][h] -> [ Sarah] 1823
+[f][ish] -> [fish] 1824
+[ k][ite] -> [ kite] 1825
+[ c][andy] -> [ candy] 1826
+[ st][one] -> [ stone] 1827
+[ck][et] -> [cket] 1828
+[ st][u] -> [ stu] 1829
+[ welc][ome] -> [ welcome] 1830
+[M][aybe] -> [Maybe] 1831
+[ or][ange] -> [ orange] 1832
+["][.] -> [".] 1833
+[ wh][ist] -> [ whist] 1834
+[ tast][y] -> [ tasty] 1835
+[ sec][ret] -> [ secret] 1836
+[f][ort] -> [fort] 1837
+[ l][on] -> [ lon] 1838
+[ sho][es] -> [ shoes] 1839
+[ st][and] -> [ stand] 1840
+[ ][-] -> [ -] 1841
+[ he][al] -> [ heal] 1842
+[pp][ing] -> [pping] 1843
+[ li][ving] -> [ living] 1844
+[ lon][ely] -> [ lonely] 1845
+[ bar][ked] -> [ barked] 1846
+[ cry][ing] -> [ crying] 1847
+[ c][e] -> [ ce] 1848
+[us][ed] -> [used] 1849
+[ mor][ning] -> [ morning] 1850
+["][S] -> ["S] 1851
+[ pa][ss] -> [ pass] 1852
+[i][ch] -> [ich] 1853
+[at][o] -> [ato] 1854
+[i][ver] -> [iver] 1855
+[ gra][ndma] -> [ grandma] 1856
+[ pa][st] -> [ past] 1857
+[ hig][her] -> [ higher] 1858
+[ pus][h] -> [ push] 1859
+[ p][urp] -> [ purp] 1860
+[is][es] -> [ises] 1861
+[ p][re] -> [ pre] 1862
+[c][hes] -> [ches] 1863
+[ sc][ream] -> [ scream] 1864
+[ p][h] -> [ ph] 1865
+[ar][m] -> [arm] 1866
+[ B][l] -> [ Bl] 1867
+[ll][ie] -> [llie] 1868
+[P][lease] -> [Please] 1869
+[ll][a] -> [lla] 1870
+[ bel][ie] -> [ belie] 1871
+[am][a] -> [ama] 1872
+[ sa][ck] -> [ sack] 1873
+[e][o] -> [eo] 1874
+[bo][ard] -> [board] 1875
+[ te][ac] -> [ teac] 1876
+[leph][ant] -> [lephant] 1877
+[ C][h] -> [ Ch] 1878
+[ roll][ed] -> [ rolled] 1879
+[ purp][le] -> [ purple] 1880
+[is][k] -> [isk] 1881
+[ fin][ally] -> [ finally] 1882
+[ sw][ings] -> [ swings] 1883
+[ ask][s] -> [ asks] 1884
+[ m][ad] -> [ mad] 1885
+[ra][ct] -> [ract] 1886
+[i][ble] -> [ible] 1887
+[ p][ile] -> [ pile] 1888
+[ch][ool] -> [chool] 1889
+[ st][re] -> [ stre] 1890
+[ get][ting] -> [ getting] 1891
+[ J][en] -> [ Jen] 1892
+[on][s] -> [ons] 1893
+[ bl][ank] -> [ blank] 1894
+[Mom][my] -> [Mommy] 1895
+[ to][m] -> [ tom] 1896
+[ tr][ou] -> [ trou] 1897
+[g][y] -> [gy] 1898
+[ s][chool] -> [ school] 1899
+[ ca][ught] -> [ caught] 1900
+[m][e] -> [me] 1901
+[ delic][ious] -> [ delicious] 1902
+[ blank][et] -> [ blanket] 1903
+[s][et] -> [set] 1904
+[ m][ine] -> [ mine] 1905
+[ doll][s] -> [ dolls] 1906
+[e][y] -> [ey] 1907
+[ck][s] -> [cks] 1908
+[ app][les] -> [ apples] 1909
+[ cr][ay] -> [ cray] 1910
+[ b][at] -> [ bat] 1911
+[ her][self] -> [ herself] 1912
+[ she][ll] -> [ shell] 1913
+[ w][ore] -> [ wore] 1914
+[ gent][le] -> [ gentle] 1915
+[as][ed] -> [ased] 1916
+[b][r] -> [br] 1917
+[ask][et] -> [asket] 1918
+[ sa][me] -> [ same] 1919
+[ farm][er] -> [ farmer] 1920
+[ sing][ing] -> [ singing] 1921
+[isk][ers] -> [iskers] 1922
+[ig][h] -> [igh] 1923
+[ w][ings] -> [ wings] 1924
+["][Let] -> ["Let] 1925
+[ pudd][le] -> [ puddle] 1926
+[ j][e] -> [ je] 1927
+[ b][asket] -> [ basket] 1928
+[ Tom][my] -> [ Tommy] 1929
+[i][re] -> [ire] 1930
+[ cut][e] -> [ cute] 1931
+[ld][er] -> [lder] 1932
+[ J][oe] -> [ Joe] 1933
+[ car][rot] -> [ carrot] 1934
+[ p][ers] -> [ pers] 1935
+[ f][it] -> [ fit] 1936
+[ se][ar] -> [ sear] 1937
+[ m][oney] -> [ money] 1938
+[ teac][her] -> [ teacher] 1939
+[ tre][asure] -> [ treasure] 1940
+[ e][lephant] -> [ elephant] 1941
+[u][b] -> [ub] 1942
+[ year][s] -> [ years] 1943
+[ run][s] -> [ runs] 1944
+[ dro][pped] -> [ dropped] 1945
+[ l][ake] -> [ lake] 1946
+[ hop][ed] -> [ hoped] 1947
+[ c][our] -> [ cour] 1948
+[ ball][s] -> [ balls] 1949
+[ir][th] -> [irth] 1950
+[irth][day] -> [irthday] 1951
+[ che][e] -> [ chee] 1952
+[ co][at] -> [ coat] 1953
+[ br][ing] -> [ bring] 1954
+[ u][gly] -> [ ugly] 1955
+["][Yes] -> ["Yes] 1956
+[ cour][se] -> [ course] 1957
+[ c][orn] -> [ corn] 1958
+[ wo][ke] -> [ woke] 1959
+[ump][y] -> [umpy] 1960
+[ fore][ver] -> [ forever] 1961
+[ star][t] -> [ start] 1962
+[ day][s] -> [ days] 1963
+[ pl][ane] -> [ plane] 1964
+[aught][y] -> [aughty] 1965
+[ l][unch] -> [ lunch] 1966
+[ b][en] -> [ ben] 1967
+[ ju][ice] -> [ juice] 1968
+[in][ed] -> [ined] 1969
+[ n][aughty] -> [ naughty] 1970
+[ ar][ri] -> [ arri] 1971
+[Fin][ally] -> [Finally] 1972
+[ mo][st] -> [ most] 1973
+[at][or] -> [ator] 1974
+[ do][ctor] -> [ doctor] 1975
+[it][ch] -> [itch] 1976
+[ir][t] -> [irt] 1977
+[ hid][ing] -> [ hiding] 1978
+[ar][p] -> [arp] 1979
+[ sp][in] -> [ spin] 1980
+[ t][eddy] -> [ teddy] 1981
+[ Bl][ue] -> [ Blue] 1982
+[\u000a][\u000a] -> [\u000a\u000a] 1983
+[ b][and] -> [ band] 1984
+[ le][m] -> [ lem] 1985
+[o][l] -> [ol] 1986
+[ F][red] -> [ Fred] 1987
+["][No] -> ["No] 1988
+[ Th][ank] -> [ Thank] 1989
+[ b][irthday] -> [ birthday] 1990
+[ bus][h] -> [ bush] 1991
+[ prom][ise] -> [ promise] 1992
+[ o][b] -> [ ob] 1993
+[ Wh][iskers] -> [ Whiskers] 1994
+[ G][ra] -> [ Gra] 1995
+[ L][eo] -> [ Leo] 1996
+[ w][ra] -> [ wra] 1997
+[ B][ella] -> [ Bella] 1998
+[ sh][arp] -> [ sharp] 1999
+[ sh][ap] -> [ shap] 2000
+[ cook][ie] -> [ cookie] 2001
+[ v][ill] -> [ vill] 2002
+[ f][ence] -> [ fence] 2003
+["][Wow] -> ["Wow] 2004
+[ m][in] -> [ min] 2005
+[ jo][y] -> [ joy] 2006
+[a][il] -> [ail] 2007
+[m][ed] -> [med] 2008
+[ to][uc] -> [ touc] 2009
+[ wa][r] -> [ war] 2010
+[il][k] -> [ilk] 2011
+[a][ss] -> [ass] 2012
+[ c][ard] -> [ card] 2013
+[ an][s] -> [ ans] 2014
+[ ans][w] -> [ answ] 2015
+[ think][s] -> [ thinks] 2016
+[ sh][y] -> [ shy] 2017
+[i][pped] -> [ipped] 2018
+[o][se] -> [ose] 2019
+[ p][ill] -> [ pill] 2020
+[ e][as] -> [ eas] 2021
+[ m][ilk] -> [ milk] 2022
+[ bel][ong] -> [ belong] 2023
+[ p][op] -> [ pop] 2024
+['][ll] -> ['ll] 2025
+[ shap][es] -> [ shapes] 2026
+[id][ge] -> [idge] 2027
+[ b][ow] -> [ bow] 2028
+[ gre][w] -> [ grew] 2029
+[ cre][at] -> [ creat] 2030
+[b][all] -> [ball] 2031
+[ stre][et] -> [ street] 2032
+[et][er] -> [eter] 2033
+[ te][ach] -> [ teach] 2034
+[ hear][t] -> [ heart] 2035
+[f][used] -> [fused] 2036
+[i][er] -> [ier] 2037
+[ se][ed] -> [ seed] 2038
+[urt][le] -> [urtle] 2039
+[ dir][t] -> [ dirt] 2040
+[ sh][r] -> [ shr] 2041
+[J][ack] -> [Jack] 2042
+[s][c] -> [sc] 2043
+[ ro][b] -> [ rob] 2044
+[ ab][le] -> [ able] 2045
+[a][le] -> [ale] 2046
+[ amaz][ed] -> [ amazed] 2047

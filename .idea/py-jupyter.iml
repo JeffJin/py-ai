@@ -8,7 +8,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/models" />
     </content>
-    <orderEntry type="jdk" jdkName="~/miniconda3/envs/xcs-torch" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="~/anaconda3/envs/cs224n" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
